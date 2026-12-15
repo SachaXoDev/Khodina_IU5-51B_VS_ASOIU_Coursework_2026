@@ -146,6 +146,11 @@ def main():
     fd_in = sys.stdin.fileno()
     old_term = termios.tcgetattr(fd_in)
     tty.setraw(fd_in)
+    # setraw() also clears OPOST/ONLCR, so "\n" would only move the cursor
+    # down without returning to column 0. Keep input raw, restore output CRLF.
+    attrs = termios.tcgetattr(fd_in)
+    attrs[1] |= termios.OPOST | termios.ONLCR
+    termios.tcsetattr(fd_in, termios.TCSANOW, attrs)
 
     banner()
     print("Загрузка прошивки и первый кадр...\n")
