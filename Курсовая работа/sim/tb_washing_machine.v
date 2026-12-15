@@ -52,6 +52,7 @@ module tb_washing_machine;
 
     reg s1, s2, s3, s4, s5;
     reg injected;
+    reg [15:0] last_timer;
     integer passed;
     integer total;
 
@@ -65,16 +66,44 @@ module tb_washing_machine;
 
             s1 = 0; s2 = 0; s3 = 0; s4 = 0; s5 = 0;
             injected = 0;
+            last_timer = 16'hFFFF;
             cycles = 0;
+
+            if (reset_stage == 0)
+                $display("CASE %0d: full cycle from reset", case_no);
+            else
+                $display("CASE %0d: reset after stage %0d, then full restart",
+                         case_no, reset_stage);
 
             while (!cpu_halted && cycles < 300000) begin
                 @(posedge clk);
 
-                if (stage_leds == 5'b00001) s1 = 1;
-                if (stage_leds == 5'b00010) s2 = 1;
-                if (stage_leds == 5'b00100) s3 = 1;
-                if (stage_leds == 5'b01000) s4 = 1;
-                if (stage_leds == 5'b10000) s5 = 1;
+                if (ext_rpn_display != last_timer) begin
+                    last_timer = ext_rpn_display;
+                    if (ext_rpn_display != 0)
+                        $display("      timer -> %0d", ext_rpn_display);
+                end
+
+                if (stage_leds == 5'b00001 && !s1) begin
+                    s1 = 1;
+                    $display("    stage 1: WATER FILL, LED=0x01, timer=%0d", ext_rpn_display);
+                end
+                if (stage_leds == 5'b00010 && !s2) begin
+                    s2 = 1;
+                    $display("    stage 2: WASH, LED=0x02, timer=%0d", ext_rpn_display);
+                end
+                if (stage_leds == 5'b00100 && !s3) begin
+                    s3 = 1;
+                    $display("    stage 3: DRAIN, LED=0x04, timer=%0d", ext_rpn_display);
+                end
+                if (stage_leds == 5'b01000 && !s4) begin
+                    s4 = 1;
+                    $display("    stage 4: SPIN, LED=0x08, timer=%0d", ext_rpn_display);
+                end
+                if (stage_leds == 5'b10000 && !s5) begin
+                    s5 = 1;
+                    $display("    stage 5: DONE, LED=0x10, timer=%0d", ext_rpn_display);
+                end
 
                 // Inject a mid-cycle reset after the selected stage was seen
                 if (reset_stage != 0 && !injected &&
@@ -95,8 +124,8 @@ module tb_washing_machine;
             end
             #50;
 
-            $display("CASE %0d: reset_stage = %0d, Fill=%0d Wash=%0d Drain=%0d Spin=%0d Done=%0d Halt=%0d",
-                     case_no, reset_stage, s1, s2, s3, s4, s5, cpu_halted);
+            $display("  RESULT: Fill=%0d Wash=%0d Drain=%0d Spin=%0d Done=%0d Halt=%0d",
+                     s1, s2, s3, s4, s5, cpu_halted);
 
             total = total + 1;
             if (s1 && s2 && s3 && s4 && s5 && cpu_halted) begin

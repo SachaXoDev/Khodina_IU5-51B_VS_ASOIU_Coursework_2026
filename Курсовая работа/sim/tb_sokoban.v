@@ -73,6 +73,11 @@ module tb_sokoban;
             while (dut.u_mmio.key_available && !cpu_halted) @(posedge clk);
 
             wait_for_input_poll();
+            if (k == "q")
+                $display("    key 'q': quit, CPU halted");
+            else
+                $display("    key '%c': player pos=%0d, moves=%0d, won=%0d",
+                         k[7:0], dut.u_memory.ram[0], ext_moves_count, ext_game_won);
             repeat (20) @(posedge clk);
         end
     endtask
@@ -129,6 +134,7 @@ module tb_sokoban;
         // ------------------------------------------------------------------
         // Case 1: winning route
         // ------------------------------------------------------------------
+        $display("CASE 1: winning route, 12 moves (s s s s d d d d s d w w)");
         reset_dut;
         wait_for_input_poll();
 
@@ -144,6 +150,7 @@ module tb_sokoban;
         // ------------------------------------------------------------------
         // Case 2: blocked moves into the upper wall
         // ------------------------------------------------------------------
+        $display("CASE 2: three attempts to walk up into the wall");
         reset_dut;
         wait_for_input_poll();
 
@@ -155,6 +162,7 @@ module tb_sokoban;
         // ------------------------------------------------------------------
         // Case 3: partial route, no victory
         // ------------------------------------------------------------------
+        $display("CASE 3: four steps down, then stop");
         reset_dut;
         wait_for_input_poll();
 

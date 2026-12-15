@@ -53,6 +53,23 @@ module tb_binary_search;
     integer passed;
     integer total;
 
+    // Human-readable trace of the actual RTL binary-search iterations.
+    always @(posedge clk) begin
+        if (!rst && dut.u_cpu.state == 2'd1) begin
+            case (dut.u_cpu.pc)
+                8'h0B: $display("    step: LOW=%0d HIGH=%0d MID=%0d A[MID]=%0d TARGET=%0d",
+                                dut.u_cpu.u_regfile.registers[2],
+                                dut.u_cpu.u_regfile.registers[3],
+                                dut.u_cpu.u_regfile.registers[4],
+                                dut.u_cpu.u_regfile.registers[7],
+                                dut.u_cpu.u_regfile.registers[1]);
+                8'h12: $display("    -> FOUND: write index %0d to RAM[0x01]",
+                                dut.u_cpu.u_regfile.registers[4]);
+                8'h14: $display("    -> NOT FOUND: write 0xFFFF to RAM[0x01]");
+            endcase
+        end
+    end
+
     // Sorted array used by all cases: RAM[0x10..0x1F]
     task load_case(input [15:0] target);
         integer i;
@@ -87,6 +104,9 @@ module tb_binary_search;
         begin
             load_case(target);
 
+            $display("CASE %0d: search %0d in [10,20,35,42,55,68,77,89,99,120,150,200,310,450,500,999]",
+                     case_no, target);
+
             rst = 1'b1;
             repeat (5) @(posedge clk);
             rst = 1'b0;
@@ -99,8 +119,8 @@ module tb_binary_search;
             end
             #20;
 
-            $display("CASE %0d: target = %0d, expected = 0x%04X, got = 0x%04X, cycles = %0d",
-                     case_no, target, expected, dut.u_memory.ram[1], cycles);
+            $display("  RESULT: expected = 0x%04X, got = 0x%04X, cycles = %0d",
+                     expected, dut.u_memory.ram[1], cycles);
             total = total + 1;
             if (dut.u_memory.ram[1] === expected && cpu_halted) begin
                 passed = passed + 1;
