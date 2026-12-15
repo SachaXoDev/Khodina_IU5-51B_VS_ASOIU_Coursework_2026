@@ -39,14 +39,17 @@ CYAN, GREEN, YELLOW, RED, BLUE = (
     "\033[36m", "\033[32m", "\033[33m", "\033[31m", "\033[34m")
 CLEAR = "\033[2J\033[H"
 
+# Terminal glyphs.  The firmware still stores ASCII tile codes; the bridge
+# only chooses how to draw them.  Every emoji below is East-Asian Wide, i.e.
+# occupies exactly two terminal columns, so the 10x10 grid stays aligned.
 GLYPHS = {
-    "#": (BLUE, "##"),
-    " ": (None, "  "),
-    "@": (YELLOW, "@@"),
-    "+": (YELLOW, "@@"),
-    "$": (RED, "$$"),
-    ".": (GREEN, ".."),
-    "*": (GREEN, "**"),
+    "#": (None, "🧱"),   # wall
+    " ": (None, "  "),   # floor
+    "@": (None, "🧍"),   # player
+    "+": (None, "🧍"),   # player on goal
+    "$": (None, "📦"),   # box
+    ".": (None, "🎯"),   # goal
+    "*": (None, "✅"),   # box on goal
 }
 TILE_CHARS = set(GLYPHS)
 
