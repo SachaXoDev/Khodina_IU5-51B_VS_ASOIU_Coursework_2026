@@ -1,7 +1,12 @@
 // ============================================================================
 // File: tb_binary_search.v
 // Module: tb_binary_search
-// Description: Automated Testbench for Grade 3 Task 16 (Binary Search)
+// Description: Automated Testbench for Grade 3 Task 16 (Binary Search).
+//              Runs THREE test vectors on the same RTL model:
+//                1) target 77  -> index 6
+//                2) target 10  -> index 0
+//                3) target 50  -> 0xFFFF (not found)
+//              RAM is reloaded between cases through the hierarchical array.
 // ============================================================================
 `timescale 1ns / 1ps
 
@@ -23,7 +28,6 @@ module tb_binary_search;
     wire [7:0]  current_pc;
     wire [15:0] r15_flags;
 
-    // Instantiate SoC Top with Binary Search ROM and Data RAM
     soc_top #(
         .ROM_INIT_FILE("firmware/binary_search.hex"),
         .RAM_INIT_FILE("firmware/binary_search_data.hex")
@@ -44,12 +48,68 @@ module tb_binary_search;
         .r15_flags(r15_flags)
     );
 
-    // Clock generation: 100 MHz (10 ns period)
     always #5 clk = ~clk;
 
-    integer cycles;
-    wire [15:0] ram_res = dut.u_memory.ram[1];
-    wire [15:0] target  = dut.u_memory.ram[0];
+    integer passed;
+    integer total;
+
+    // Sorted array used by all cases: RAM[0x10..0x1F]
+    task load_case(input [15:0] target);
+        integer i;
+        begin
+            for (i = 0; i < 256; i = i + 1)
+                dut.u_memory.ram[i] = 16'h0000;
+
+            dut.u_memory.ram[0]  = target;
+            dut.u_memory.ram[2]  = 16'd16;
+            dut.u_memory.ram[16] = 16'd10;
+            dut.u_memory.ram[17] = 16'd20;
+            dut.u_memory.ram[18] = 16'd35;
+            dut.u_memory.ram[19] = 16'd42;
+            dut.u_memory.ram[20] = 16'd55;
+            dut.u_memory.ram[21] = 16'd68;
+            dut.u_memory.ram[22] = 16'd77;
+            dut.u_memory.ram[23] = 16'd89;
+            dut.u_memory.ram[24] = 16'd99;
+            dut.u_memory.ram[25] = 16'd120;
+            dut.u_memory.ram[26] = 16'd150;
+            dut.u_memory.ram[27] = 16'd200;
+            dut.u_memory.ram[28] = 16'd310;
+            dut.u_memory.ram[29] = 16'd450;
+            dut.u_memory.ram[30] = 16'd500;
+            dut.u_memory.ram[31] = 16'd999;
+        end
+    endtask
+
+    task run_case(input [15:0] target, input [15:0] expected,
+                  input integer case_no);
+        integer cycles;
+        begin
+            load_case(target);
+
+            rst = 1'b1;
+            repeat (5) @(posedge clk);
+            rst = 1'b0;
+            @(negedge clk);
+
+            cycles = 0;
+            while (!cpu_halted && cycles < 2000) begin
+                @(posedge clk);
+                cycles = cycles + 1;
+            end
+            #20;
+
+            $display("CASE %0d: target = %0d, expected = 0x%04X, got = 0x%04X, cycles = %0d",
+                     case_no, target, expected, dut.u_memory.ram[1], cycles);
+            total = total + 1;
+            if (dut.u_memory.ram[1] === expected && cpu_halted) begin
+                passed = passed + 1;
+                $display("  >>> CASE %0d PASSED", case_no);
+            end else begin
+                $display("  >>> CASE %0d FAILED", case_no);
+            end
+        end
+    endtask
 
     initial begin
         $dumpfile("sim/waveform_binary_search.vcd");
@@ -59,36 +119,25 @@ module tb_binary_search;
         rst = 1;
         ext_key_data = 0;
         ext_key_strobe = 0;
-        cycles = 0;
+        passed = 0;
+        total = 0;
 
         $display("================================================================");
-        $display("=== STARTING SIMULATION: GRADE 3 BINARY SEARCH (TASK 16)     ===");
+        $display("=== GRADE 3 BINARY SEARCH (TASK 16): 3 TEST VECTORS           ===");
         $display("================================================================");
-
-        #20 rst = 0;
-        $display("[T=%0t] Reset released. Target to find = %0d (0x%04X)", $time, target, target);
-
-        // Run until CPU halts or timeout
-        while (!cpu_halted && cycles < 1000) begin
-            @(posedge clk);
-            cycles = cycles + 1;
-        end
-
         #20;
-        $display("[T=%0t] CPU Halted after %0d clock cycles.", $time, cycles);
+
+        run_case(16'd77, 16'd6,    1);
+        run_case(16'd10, 16'd0,    2);
+        run_case(16'd50, 16'hFFFF, 3);
+
         $display("----------------------------------------------------------------");
-        $display("Verification Results:");
-        $display("  Target value in RAM[0x00] : %0d (0x%04X)", target, target);
-        $display("  Search Result in RAM[0x01]: %0d (0x%04X)", ram_res, ram_res);
-        $display("  Expected Index            : 6");
-
-        if (ram_res === 16'd6) begin
-            $display(">>> TEST PASSED: Found target %0d at correct index %0d!", target, ram_res);
-        end else begin
-            $display(">>> TEST FAILED: Expected index 6, got %0d (0x%04X)", ram_res, ram_res);
-        end
+        $display("BINARY SEARCH SUMMARY: %0d/%0d cases passed", passed, total);
+        if (passed == total)
+            $display(">>> TEST PASSED: all binary-search vectors verified! <<<");
+        else
+            $display(">>> TEST FAILED: not all vectors passed <<<");
         $display("================================================================");
-
         $finish;
     end
 
