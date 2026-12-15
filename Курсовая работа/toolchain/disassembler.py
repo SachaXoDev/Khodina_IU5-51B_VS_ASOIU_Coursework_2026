@@ -65,9 +65,9 @@ def disassemble_word(code):
     elif op in [0xC, 0xD]:
         return f"{OPNAMES[op]} R{rd}, R{rs1}, {rs2}"
     elif op == 0xE:
-        if imm8 == 0x00 or imm8 == 0xFF:
+        if rd == 0 and (imm8 == 0x00 or imm8 == 0xFF):
             return "HALT"
-        return f"SYS 0x{imm8:02X}"
+        return f"PUSH_LOGIC R{rd}, R{rs1}, R{rs2}"
     return f"UNKNOWN 0x{code:04X}"
 
 def main():

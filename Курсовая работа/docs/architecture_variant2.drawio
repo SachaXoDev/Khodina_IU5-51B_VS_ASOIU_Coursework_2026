@@ -1,0 +1,587 @@
+<mxfile host="Electron">
+  <diagram name="KOCTA-16 · RTL" id="kocta16-v2">
+    <mxGraphModel dx="3467" dy="2507" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2640" pageHeight="1340" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pcl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Логика PC" vertex="1">
+          <mxGeometry height="130" width="150" x="150" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="pc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="PC" vertex="1">
+          <mxGeometry height="80" width="75" x="380" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="rom" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="ROM&lt;br&gt;команд&lt;br&gt;256 × 16" vertex="1">
+          <mxGeometry height="140" width="145" x="535" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="ir" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="IR" vertex="1">
+          <mxGeometry height="100" width="100" x="760" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="ra" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Выбор&lt;br&gt;ra1 / ra2" vertex="1">
+          <mxGeometry height="110" width="140" x="960" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="rf" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Регистровый&lt;br&gt;файл&lt;br&gt;16 × 16&lt;br&gt;R0 = 0" vertex="1">
+          <mxGeometry height="180" width="200" x="1210" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="muxb" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="MUX B" vertex="1">
+          <mxGeometry height="80" width="120" x="1480" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="alu" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="АЛУ&lt;br&gt;16 бит" vertex="1">
+          <mxGeometry height="250" width="145" x="1690" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="wb" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Выбор&lt;br&gt;данных записи&lt;br&gt;и регистры&lt;br&gt;rf_wdata /&lt;br&gt;rf_waddr" vertex="1">
+          <mxGeometry height="190" width="180" x="1990" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="flags" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Флаги&lt;br&gt;Z, N" vertex="1">
+          <mxGeometry height="75" width="150" x="1710" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="push" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="PUSH_LOGIC&lt;br&gt;в составе АЛУ" vertex="1">
+          <mxGeometry height="95" width="240" x="1660" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="CMP&lt;br&gt;rd1 == rd2&lt;br&gt;signed(rd1) &amp;lt; signed(rd2)" vertex="1">
+          <mxGeometry height="100" width="245" x="1240" y="735" as="geometry" />
+        </mxCell>
+        <mxCell id="addr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Сумматор&lt;br&gt;адреса" vertex="1">
+          <mxGeometry height="90" width="180" x="1990" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="decoder" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Дешифратор&lt;br&gt;адреса&lt;br&gt;RAM / MMIO" vertex="1">
+          <mxGeometry height="180" width="145" x="2260" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="ram" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="RAM&lt;br&gt;256 × 16" vertex="1">
+          <mxGeometry height="90" width="140" x="2490" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="mmio" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="MMIO" vertex="1">
+          <mxGeometry height="80" width="140" x="2490" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="read" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="MUX&lt;br&gt;чтения" vertex="1">
+          <mxGeometry height="90" width="140" x="2490" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="fsm" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Управление · FSM&lt;br&gt;&lt;br&gt;FETCH&lt;br&gt;EXECUTE&lt;br&gt;MEM_READ&lt;br&gt;HALTED" vertex="1">
+          <mxGeometry height="185" width="250" x="535" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="fields" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Поля IR&lt;br&gt;opcode [15:12] · rd [11:8]&lt;br&gt;rs1 [7:4] · rs2 [3:0]&lt;br&gt;imm8 [7:0] · offset4 [3:0]" vertex="1">
+          <mxGeometry height="105" width="300" x="760" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="pcnext" edge="1" parent="1" source="pcl" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="pc" value="8 / next">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pcaddr" edge="1" parent="1" source="pc" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="rom" value="8 / PC">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="romir" edge="1" parent="1" source="rom" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="ir" value="16 / I">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="irra" edge="1" parent="1" source="ir" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="ra" value="rs1 / rs2 / rd">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rarf" edge="1" parent="1" source="ra" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="rf" value="4 / ra1, ra2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rfa" edge="1" parent="1" source="rf" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.25;entryX=0;entryY=0.2;" target="alu" value="16 / rd1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+            <Array as="points">
+              <mxPoint x="1450" y="235" />
+              <mxPoint x="1450" y="170" />
+              <mxPoint x="1650" y="170" />
+              <mxPoint x="1650" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rfb" edge="1" parent="1" source="rf" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.75;entryX=0;entryY=0.25;" target="muxb" value="16 / rd2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-50" as="offset" />
+            <Array as="points">
+              <mxPoint x="1440" y="325" />
+              <mxPoint x="1440" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mbalu" edge="1" parent="1" source="muxb" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.5;entryX=0;entryY=0.8;" target="alu" value="16 / B">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+            <Array as="points">
+              <mxPoint x="1640" y="490" />
+              <mxPoint x="1640" y="445" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alures" edge="1" parent="1" source="alu" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.3;entryX=0;entryY=0.75;" target="wb" value="16 / R">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+            <Array as="points">
+              <mxPoint x="1910" y="320" />
+              <mxPoint x="1910" y="337" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wbreturn" edge="1" parent="1" source="wb" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" target="rf" value="16 / wd · 4 / wa">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-19" as="offset" />
+            <Array as="points">
+              <mxPoint x="2080" y="125" />
+              <mxPoint x="1310" y="125" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="irfields" edge="1" parent="1" source="ir" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=1;entryX=0.2;entryY=0;" target="fields" value="16">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-25" as="offset" />
+            <Array as="points">
+              <mxPoint x="810" y="385" />
+              <mxPoint x="820" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fieldsfsm" edge="1" parent="1" source="fields" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.15;exitY=1;entryX=0.75;entryY=0;" target="fsm" value="opcode / cond">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-80" as="offset" />
+            <Array as="points">
+              <mxPoint x="805" y="570" />
+              <mxPoint x="722" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pcback" edge="1" parent="1" source="pc" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=1;entryX=0.7;entryY=1;" target="pcl" value="PC">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="19" as="offset" />
+            <Array as="points">
+              <mxPoint x="417" y="385" />
+              <mxPoint x="255" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pinput" edge="1" parent="1" source="alu" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.3;exitY=1;entryX=0.3;entryY=0;" target="push" value="A, B [7:0]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-65" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="presult" edge="1" parent="1" source="push" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.603;exitY=0.029;entryX=0.8;entryY=1;exitDx=0;exitDy=0;exitPerimeter=0;" target="alu" value="res / 16">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="65" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cmpflags" edge="1" parent="1" source="cmp" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="flags" value="Z, N">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aluflags" edge="1" parent="1" source="alu" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.9;entryX=1;entryY=0.5;" target="flags" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+            <Array as="points">
+              <mxPoint x="1930" y="470" />
+              <mxPoint x="1930" y="787" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="loadwb" edge="1" parent="1" source="read" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0;exitY=0.5;entryX=1;entryY=0.3;" target="wb" value="16 / LOAD">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-20" as="offset" />
+            <Array as="points">
+              <mxPoint x="2390" y="375" />
+              <mxPoint x="2390" y="252" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="addec" edge="1" parent="1" source="addr" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.5;entryX=-0.004;entryY=0.375;entryDx=0;entryDy=0;entryPerimeter=0;" target="decoder" value="16 / addr">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="decram" edge="1" parent="1" source="decoder" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.2;entryX=0;entryY=0.5;" target="ram" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+            <Array as="points">
+              <mxPoint x="2450" y="626" />
+              <mxPoint x="2450" y="595" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="decmm" edge="1" parent="1" source="decoder" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.8;entryX=0;entryY=0.5;" target="mmio" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+            <Array as="points">
+              <mxPoint x="2450" y="734" />
+              <mxPoint x="2450" y="770" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ramread" edge="1" parent="1" source="ram" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.4;exitY=0;entryX=0.4;entryY=1;" target="read" value="16">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-24" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mmioread" edge="1" parent="1" source="mmio" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.25;entryX=1;entryY=0.65;" target="read" value="16">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="24" as="offset" />
+            <Array as="points">
+              <mxPoint x="2670" y="750" />
+              <mxPoint x="2670" y="388" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="stub1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="115" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub1" edge="1" parent="1" source="stub1" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.5;entryX=0;entryY=0.2;" target="pcl" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=right;" value="target[7:0]" vertex="1">
+          <mxGeometry height="24" width="175" x="-65" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="stub2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="115" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub2" edge="1" parent="1" source="stub2" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="pcl" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=right;" value="rd1[7:0] · RET" vertex="1">
+          <mxGeometry height="24" width="175" x="-65" y="263" as="geometry" />
+        </mxCell>
+        <mxCell id="stub3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="115" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub3" edge="1" parent="1" source="stub3" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.5;entryX=0;entryY=0.8;" target="pcl" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=right;" value="Z, N · cond" vertex="1">
+          <mxGeometry height="24" width="175" x="-65" y="302" as="geometry" />
+        </mxCell>
+        <mxCell id="stub4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="417.5" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub4" edge="1" parent="1" source="stub4" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pc" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=center;" value="PC enable" vertex="1">
+          <mxGeometry height="24" width="200" x="317.5" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="stub5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="1310" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub5" edge="1" parent="1" source="stub5" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="rf" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=center;" value="rf_we" vertex="1">
+          <mxGeometry height="24" width="190" x="1215" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="stub6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="1445" y="514" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub6" edge="1" parent="1" source="stub6" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.5;entryX=0;entryY=0.8;" target="muxb" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=right;" value="offset4 → 16" vertex="1">
+          <mxGeometry height="24" width="175" x="1265" y="502" as="geometry" />
+        </mxCell>
+        <mxCell id="stub7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="1762.5" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub7" edge="1" parent="1" source="stub7" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="alu" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=center;" value="opcode[3:0]" vertex="1">
+          <mxGeometry height="24" width="200" x="1662.5" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="stub8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="1362.5" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub8" edge="1" parent="1" source="stub8" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cmp" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=center;" value="rd1 / rd2" vertex="1">
+          <mxGeometry height="24" width="200" x="1262.5" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="stub9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="1785" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub9" edge="1" parent="1" source="stub9" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="flags" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=center;" value="flags_we" vertex="1">
+          <mxGeometry height="24" width="190" x="1690" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="stub10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="2080" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub10" edge="1" parent="1" source="stub10" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="addr" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=center;" value="rd1 + zext(offset4)" vertex="1">
+          <mxGeometry height="24" width="200" x="1980" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="stub11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="2332.5" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub11" edge="1" parent="1" source="stub11" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="decoder" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=center;" value="mem_re / mem_we" vertex="1">
+          <mxGeometry height="24" width="200" x="2232.5" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="stub12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="2560" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub12" edge="1" parent="1" source="stub12" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="read" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=center;" value="is_mmio" vertex="1">
+          <mxGeometry height="24" width="200" x="2460" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="stub13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="2560" y="515" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub13" edge="1" parent="1" source="stub13" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ram" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=center;" value="rd2 / wdata" vertex="1">
+          <mxGeometry height="24" width="200" x="2380" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="stub14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="2080" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub14" edge="1" parent="1" source="stub14" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="wb" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=center;" value="imm8 / rd2 / PC+1" vertex="1">
+          <mxGeometry height="24" width="190" x="1985" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="stub15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="500" y="647" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub15" edge="1" parent="1" source="fsm" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0;exitY=0.2;entryX=1;entryY=0.5;" target="stub15" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=right;" value="PC / IR enable" vertex="1">
+          <mxGeometry height="24" width="175" x="320" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="stub16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="500" y="702.5" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub16" edge="1" parent="1" source="fsm" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="stub16" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=right;" value="rf_we / flags_we" vertex="1">
+          <mxGeometry height="24" width="175" x="320" y="690.5" as="geometry" />
+        </mxCell>
+        <mxCell id="stub17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="500" y="758" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub17" edge="1" parent="1" source="fsm" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0;exitY=0.8;entryX=1;entryY=0.5;" target="stub17" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=right;" value="mem_re / mem_we" vertex="1">
+          <mxGeometry height="24" width="175" x="320" y="746" as="geometry" />
+        </mxCell>
+        <mxCell id="stub18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="2560" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub18" edge="1" parent="1" source="stub18" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="mmio" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=center;" value="rd2 / wdata" vertex="1">
+          <mxGeometry height="24" width="190" x="2325" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="port19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=11;align=left;" value="next" vertex="1">
+          <mxGeometry height="20" width="65" x="384" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="port20" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=11;align=left;" value="addr" vertex="1">
+          <mxGeometry height="20" width="65" x="539" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="port21" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=11;align=right;" value="I" vertex="1">
+          <mxGeometry height="20" width="70" x="606" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="port22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=11;align=left;" value="I" vertex="1">
+          <mxGeometry height="20" width="65" x="764" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="port23" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=11;align=left;" value="ra1/ra2" vertex="1">
+          <mxGeometry height="20" width="65" x="1214" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="port24" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=11;align=right;" value="rd1" vertex="1">
+          <mxGeometry height="20" width="70" x="1336" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="port25" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=11;align=right;" value="rd2" vertex="1">
+          <mxGeometry height="20" width="70" x="1336" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="port26" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=11;align=left;" value="A" vertex="1">
+          <mxGeometry height="20" width="65" x="1694" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="port27" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=11;align=left;" value="B" vertex="1">
+          <mxGeometry height="20" width="65" x="1694" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="port28" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=11;align=right;" value="R" vertex="1">
+          <mxGeometry height="20" width="70" x="1761" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="port29" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=11;align=left;" value="addr" vertex="1">
+          <mxGeometry height="20" width="65" x="2264" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="key" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Клавиатура&lt;br&gt;FF01 / FF02" vertex="1">
+          <mxGeometry height="95" width="210" x="1060" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="uart" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Терминал&lt;br&gt;FF00 · $write" vertex="1">
+          <mxGeometry height="95" width="210" x="1350" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="game" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Ходы / победа&lt;br&gt;FF16 / FF17" vertex="1">
+          <mxGeometry height="95" width="210" x="1640" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="timer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Таймер циклов&lt;br&gt;FFFE" vertex="1">
+          <mxGeometry height="95" width="210" x="1930" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="halt" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Останов симуляции&lt;br&gt;FFFF" vertex="1">
+          <mxGeometry height="95" width="230" x="2220" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="busleft" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="1165" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="busright" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="2560" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="busline" edge="1" parent="1" source="busleft" style="html=1;rounded=0;endArrow=none;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="busright" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mmioout" edge="1" parent="1" source="mmio" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="busright" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="junction0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;shape=ellipse;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="6" width="6" x="1162" y="947" as="geometry" />
+        </mxCell>
+        <mxCell id="device0" edge="1" parent="1" source="junction0" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=0.5;entryX=0.5;entryY=0;" target="key" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="junction1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;shape=ellipse;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="6" width="6" x="1452" y="947" as="geometry" />
+        </mxCell>
+        <mxCell id="device1" edge="1" parent="1" source="junction1" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=0.5;entryX=0.5;entryY=0;" target="uart" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="junction2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;shape=ellipse;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="6" width="6" x="1742" y="947" as="geometry" />
+        </mxCell>
+        <mxCell id="device2" edge="1" parent="1" source="junction2" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=0.5;entryX=0.5;entryY=0;" target="game" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="junction3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;shape=ellipse;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="6" width="6" x="2032" y="947" as="geometry" />
+        </mxCell>
+        <mxCell id="device3" edge="1" parent="1" source="junction3" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=0.5;entryX=0.5;entryY=0;" target="timer" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="junction4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;shape=ellipse;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="6" width="6" x="2332" y="947" as="geometry" />
+        </mxCell>
+        <mxCell id="device4" edge="1" parent="1" source="junction4" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=0.5;entryX=0.5;entryY=0;" target="halt" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="buslabel" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=14;align=center;" value="MMIO: addr / wdata / RE / WE / rdata" vertex="1">
+          <mxGeometry height="25" width="470" x="1670" y="917" as="geometry" />
+        </mxCell>
+        <mxCell id="bridge" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;dashed=1;" value="Мост терминал ↔ RTL&lt;br&gt;ПЛАНИРУЕТСЯ" vertex="1">
+          <mxGeometry height="90" width="390" x="1040" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="host" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Клавиатура и терминал ПК&lt;br&gt;WASD · ASCII-поле Sokoban" vertex="1">
+          <mxGeometry height="90" width="440" x="1630" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="inbridge" edge="1" parent="1" source="bridge" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.2;exitY=0;entryX=0.3;entryY=1;dashed=1;" target="key" value="Клавиши / strobe">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-100" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="outbridge" edge="1" parent="1" source="uart" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=1;entryX=0.85;entryY=0;dashed=1;" target="bridge" value="Символы">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="75" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hostbridge" edge="1" parent="1" source="host" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0;exitY=0.3;entryX=1;entryY=0.3;dashed=1;" target="bridge" value="Ввод">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bridgehost" edge="1" parent="1" source="bridge" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=1;exitY=0.8;entryX=0;entryY=0.8;dashed=1;" target="host" value="Вывод">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=15;align=left;" value="Одинаковые имена коротких выводов обозначают одну сеть. Основной тракт соединён линиями; общие clk/rst опущены." vertex="1">
+          <mxGeometry height="28" width="1730" x="4" y="1638" as="geometry" />
+        </mxCell>
+        <mxCell id="legend2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=14;align=left;" value="Выбор адресов и данных — функции текущего RTL. Без ROM микрокоманд, видеопамяти и регистра адреса. Пунктир — только планируемый мост." vertex="1">
+          <mxGeometry height="55" width="970" x="4" y="1691" as="geometry" />
+        </mxCell>
+        <mxCell id="legend3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=14;align=left;" value="В АЛУ дополнительно есть CROSS_XOR; периферия LED, курсора и RPN-дисплея опущена. Показан тракт Sokoban." vertex="1">
+          <mxGeometry height="45" width="900" x="9" y="1763" as="geometry" />
+        </mxCell>
+        <mxCell id="stub30" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry x="810" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="sstub30" edge="1" parent="1" source="stub30" style="html=1;rounded=0;endArrow=classicThin;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=14;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ir" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tstub30" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=13;align=center;" value="IR enable" vertex="1">
+          <mxGeometry height="24" width="200" x="710" y="160" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

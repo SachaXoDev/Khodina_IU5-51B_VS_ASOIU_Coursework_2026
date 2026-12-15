@@ -228,14 +228,19 @@ module cpu_core (
                             state    <= S_FETCH;
                         end
 
-                        // SYS: System calls / HALT
+                        // 4'hE: HALT if Rd==0, otherwise PUSH_LOGIC hardware acceleration
                         4'hE: begin
-                            if (imm8 == 8'h00 || imm8 == 8'hFF) begin
+                            if (rd == 4'h0 && (imm8 == 8'h00 || imm8 == 8'hFF)) begin
                                 halted <= 1'b1;
                                 state  <= S_HALTED;
                             end else begin
-                                pc    <= pc + 8'd1;
-                                state <= S_FETCH;
+                                rf_we    <= 1'b1;
+                                rf_waddr <= rd;
+                                rf_wdata <= alu_result;
+                                flag_z   <= alu_z;
+                                flag_n   <= alu_n;
+                                pc       <= pc + 8'd1;
+                                state    <= S_FETCH;
                             end
                         end
 

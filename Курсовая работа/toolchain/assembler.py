@@ -24,8 +24,9 @@ OPCODES = {
     "BRANCH":    0xB,
     "SHL":       0xC,
     "SHR":       0xD,
-    "SYS":       0xE,
-    "CROSS_XOR": 0xF,
+    "SYS":        0xE,
+    "PUSH_LOGIC": 0xE,
+    "CROSS_XOR":  0xF,
 }
 
 BRANCH_CONDS = {
@@ -213,7 +214,7 @@ class Assembler:
             if mnemonic == "NOP":
                 code = 0x0000
 
-            elif mnemonic in ["ADD", "SUB", "AND", "OR", "XOR", "SLT", "CROSS_XOR"]:
+            elif mnemonic in ["ADD", "SUB", "AND", "OR", "XOR", "SLT", "CROSS_XOR", "PUSH_LOGIC"]:
                 op = OPCODES[mnemonic]
                 rd = parse_reg(args[0])
                 rs1 = parse_reg(args[1])
