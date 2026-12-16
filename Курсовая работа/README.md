@@ -16,7 +16,7 @@
 |---|---|---|---|
 | «3» | Бинарный поиск, задача № 16 | `asm/grade3_binary_search.asm` | `make sim_grade3` — 3/3 |
 | «4» | Контроллер стиральной машины, задача № 23 | `asm/grade4_washing_machine.asm` | `make sim_grade4` — 3/3 |
-| «5» | Sokoban, задача № 18, `PUSH_LOGIC` | `asm/grade5_sokoban.asm`, `rtl/push_logic.v` | `make sim_grade5` — 3/3 |
+| «5» | Sokoban, задача № 18, `PUSH_LOGIC` | `asm/grade5_sokoban.asm`, `rtl/push_logic.v` | `make sim_grade5` — 3/3 + endgame 4/4 |
 | «5» | Интерактивная игра на RTL-модели | `sim/tb_interactive.v`, `sim/play_rtl.py` | `make play` |
 | «5» | Графический мост cocotb + pygame | `sim/test_sokoban_gui.py` | `make play_gui` |
 
@@ -82,6 +82,7 @@ make sim_all
 BINARY SEARCH SUMMARY: 3/3 cases passed
 WASHING MACHINE SUMMARY: 3/3 scenarios passed
 SOKOBAN SUMMARY: 3/3 scenarios passed
+SOKOBAN STATES SUMMARY: 4/4 scenarios passed
 ```
 
 Отдельные задачи:
@@ -102,7 +103,12 @@ make play
 выполняет только роль терминального моста: передаёт нажатия и рисует кадр.
 
 Управление: `W/A/S/D` или стрелки, русская раскладка `ЦФЫВ`; выход — `Q` или
-`Ctrl+C`.
+`Ctrl+C`; `R` — начать сначала.
+
+При победе ящик на цели (`GAME_STATUS = 1`), при застревании ящика в углу
+(`GAME_STATUS = 2`) выводится сообщение с выбором: `R` — начать сначала,
+`Q` — выйти. Стартовые позиции игрока и ящика разные: игрок — клетка 12,
+ящик — клетка 54.
 
 ### 3.1 Графический вариант (cocotb + pygame)
 

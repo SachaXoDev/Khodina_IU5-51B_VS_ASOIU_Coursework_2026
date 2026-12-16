@@ -12,7 +12,7 @@
 //   * before each blocking read a status marker is printed, so the terminal
 //     front-end (sim/play_rtl.py) can redraw the frame:
 //         @MOVES <n>
-//         @WON   <0|1>
+//         @STATUS <0|1|2>   (0=playing, 1=win, 2=lose)
 //
 //   No Python emulator is involved: the CPU, the PUSH_LOGIC accelerator and
 //   the MMIO peripherals are the synthesizable RTL modules.
@@ -110,8 +110,8 @@ module tb_interactive;
             dut.u_mmio.bus_re && dut.u_mmio.bus_addr == 16'hFF02 &&
             !dut.u_mmio.key_available) begin
 
-            $write("@MOVES %0d\n@WON %0d\n",
-                   dut.u_mmio.move_counter, ext_game_won);
+            $write("@MOVES %0d\n@STATUS %0d\n",
+                   dut.u_mmio.move_counter, dut.u_mmio.game_status);
             $fflush();
 
             c = $fgetc(kbd_fd);

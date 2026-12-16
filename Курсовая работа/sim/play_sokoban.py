@@ -223,8 +223,13 @@ def render_map(emu):
     print(f"{C_BOLD}{C_CYAN}======================================================{C_RESET}")
     
     moves = emu.ram[1]
-    won = emu.ram[2]
-    status_str = f"{C_BOLD}{C_GREEN}ПОБЕДА! ЯЩИК НА ЦЕЛИ!{C_RESET}" if won else f"{C_YELLOW}В игре{C_RESET}"
+    status = emu.ram[2]
+    if status == 1:
+        status_str = f"{C_BOLD}{C_GREEN}ВЫ ВЫИГРАЛИ!{C_RESET}"
+    elif status == 2:
+        status_str = f"{C_BOLD}{C_RED}ВЫ ПРОИГРАЛИ!{C_RESET}"
+    else:
+        status_str = f"{C_YELLOW}В игре{C_RESET}"
     print(f"Ходов сделано: {C_BOLD}{moves}{C_RESET} | Статус: {status_str}\n")
 
     # 10 cols x 10 rows from RAM[16..115]
@@ -249,14 +254,19 @@ def render_map(emu):
         print(row_str)
 
     print(f"\n{C_CYAN}------------------------------------------------------{C_RESET}")
-    if won:
-        print(f"\n{C_BOLD}{C_GREEN}  ПОЗДРАВЛЯЕМ! ГОЛОВОЛОМКА СОКОБАН РЕШЕНА!{C_RESET}\n")
-    print(f"{C_BOLD}Управление:{C_RESET}")
-    print("  Стрелки: [<-] Влево   [->] Вправо   [^] Вверх   [v] Вниз")
-    print("  Буквы (Eng): [A] Влево   [D] Вправо   [W] Вверх   [S] Вниз")
-    print("  Буквы (Рус): [Ф] Влево   [В] Вправо   [Ц] Вверх   [Ы] Вниз")
-    print("  [R / К] Сброс игры  [Q / Й] Выход")
-    print(f"{C_CYAN}------------------------------------------------------{C_RESET}")
+    if status == 1:
+        print(f"\n{C_BOLD}{C_GREEN}ВЫ ВЫИГРАЛИ! Хотите сначала или выйти из игры?{C_RESET}")
+        print(f"{C_BOLD}  R{RESET} — начать сначала      {C_BOLD}Q{RESET} — выйти из игры")
+    elif status == 2:
+        print(f"\n{C_BOLD}{C_RED}ВЫ ПРОИГРАЛИ! Ящик застрял в углу.{C_RESET}")
+        print(f"{C_BOLD}  Хотите сначала или выйти?  R — сначала  Q — выход{C_RESET}")
+    else:
+        print(f"{C_BOLD}Управление:{C_RESET}")
+        print("  Стрелки: [<-] Влево   [->] Вправо   [^] Вверх   [v] Вниз")
+        print("  Буквы (Eng): [A] Влево   [D] Вправо   [W] Вверх   [S] Вниз")
+        print("  Буквы (Рус): [Ф] Влево   [В] Вправо   [Ц] Вверх   [Ы] Вниз")
+        print("  [R / К] Сброс игры  [Q / Й] Выход")
+        print(f"{C_CYAN}------------------------------------------------------{C_RESET}")
 
 def get_key():
     """
@@ -331,7 +341,7 @@ def main():
                 emu = SokobanEmulator(hex_path)
                 emu.run_until_input()
                 continue
-            elif cmd in ['w', 's', 'a', 'd']:
+            elif cmd in ['w', 's', 'a', 'd'] and emu.ram[2] == 0:
                 emu.inject_key(ord(cmd))
                 emu.step()
                 emu.run_until_input()

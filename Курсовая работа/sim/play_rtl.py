@@ -54,8 +54,8 @@ GLYPHS = {
 TILE_CHARS = set(GLYPHS)
 
 KEYMAP = {
-    "w": "w", "a": "a", "s": "s", "d": "d", "q": "q",
-    "ц": "w", "ф": "a", "ы": "s", "в": "d", "й": "q",
+    "w": "w", "a": "a", "s": "s", "d": "d", "q": "q", "r": "r",
+    "ц": "w", "ф": "a", "ы": "s", "в": "d", "й": "q", "к": "r",
 }
 ARROWS = {b"A": "w", b"B": "s", b"C": "d", b"D": "a"}
 
@@ -80,14 +80,18 @@ def banner():
     print(f"{BOLD}{CYAN}{'=' * 54}{RESET}")
 
 
-def render(rows, moves, won):
+def render(rows, moves, status):
     out = [CLEAR]
     out.append(f"{BOLD}{CYAN}{'=' * 54}{RESET}")
     out.append(f"{BOLD}{YELLOW}  16-bit SoC · SOKOBAN · RTL-СИМУЛЯЦИЯ{RESET}")
     out.append(f"{BOLD}{CYAN}{'=' * 54}{RESET}")
-    status = (f"{BOLD}{GREEN}ПОБЕДА! ЯЩИК НА ЦЕЛИ!{RESET}" if (won or any("*" in r for r in rows))
-              else f"{YELLOW}в игре{RESET}")
-    out.append(f"  Ходов: {BOLD}{moves}{RESET}   Статус: {status}\n")
+    if status == 1:
+        status_text = f"{BOLD}{GREEN}ВЫ ВЫИГРАЛИ!{RESET}"
+    elif status == 2:
+        status_text = f"{BOLD}{RED}ВЫ ПРОИГРАЛИ!{RESET}"
+    else:
+        status_text = f"{YELLOW}в игре{RESET}"
+    out.append(f"  Ходов: {BOLD}{moves}{RESET}   Статус: {status_text}\n")
     for row in rows:
         line = "   "
         for ch in row:
@@ -95,8 +99,16 @@ def render(rows, moves, won):
             line += f"{colour or ''}{glyph}{RESET if colour else ''}"
         out.append(line)
     out.append(f"\n{CYAN}{'-' * 54}{RESET}")
-    out.append(f"{BOLD}Управление:{RESET} WASD / стрелки, русская раскладка ЦФЫВ")
-    out.append(f"           {BOLD}Q{RESET} или {BOLD}Ctrl+C{RESET} — выход")
+    if status == 1:
+        out.append(f"{BOLD}{GREEN}ВЫ ВЫИГРАЛИ! Хотите сначала или выйти из игры?{RESET}")
+        out.append(f"  {BOLD}R{RESET} — начать сначала      {BOLD}Q{RESET} — выйти из игры")
+    elif status == 2:
+        out.append(f"{BOLD}{RED}ВЫ ПРОИГРАЛИ! Ящик застрял в углу и не может попасть на цель.{RESET}")
+        out.append(f"{BOLD}{RED}Хотите сначала или выйти из игры?{RESET}")
+        out.append(f"  {BOLD}R{RESET} — начать сначала      {BOLD}Q{RESET} — выйти из игры")
+    else:
+        out.append(f"{BOLD}Управление:{RESET} WASD / стрелки, русская раскладка ЦФЫВ")
+        out.append(f"           {BOLD}Q{RESET} или {BOLD}Ctrl+C{RESET} — выход")
     sys.stdout.write("\n".join(out) + "\n")
     sys.stdout.flush()
 
@@ -162,7 +174,7 @@ def main():
     key_buf = b""
     pending = []
     rows = []
-    moves, won = 0, 0
+    moves, status = 0, 0
     prompt_ready = False
     stdout_eof = False
 
@@ -182,10 +194,16 @@ def main():
                 line, text_buf = text_buf.split("\n", 1)
                 if line.startswith("@MOVES"):
                     moves = int(line.split()[1])
-                elif line.startswith("@WON"):
-                    won = int(line.split()[1])
+                elif line.startswith("@STATUS"):
+                    status = int(line.split()[1])
                     if len(rows) >= 10:
-                        render(rows[-10:], moves, won)
+                        render(rows[-10:], moves, status)
+                        rows = []
+                        prompt_ready = True
+                elif line.startswith("@WON"):
+                    status = 1 if int(line.split()[1]) else 0
+                    if len(rows) >= 10:
+                        render(rows[-10:], moves, status)
                         rows = []
                         prompt_ready = True
                 elif len(line) == 10 and set(line) <= TILE_CHARS:
@@ -198,11 +216,14 @@ def main():
                 cmds, key_buf = parse_keys(key_buf)
                 pending.extend(cmds)
 
-            if prompt_ready and pending:
+            while prompt_ready and pending:
                 cmd = pending.pop(0)
+                if status != 0 and cmd not in ("r", "q"):
+                    continue
                 proc.stdin.write(cmd.encode())
                 proc.stdin.flush()
                 prompt_ready = False
+                break
 
             if stdout_eof and proc.poll() is not None:
                 break

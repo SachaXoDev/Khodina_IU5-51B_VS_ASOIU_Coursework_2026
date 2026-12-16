@@ -19,7 +19,7 @@ CELL = 50
 LEFT = 60
 TOP = 105
 WIDTH = LEFT * 2 + CELL * 10
-HEIGHT = TOP + CELL * 10 + 75
+HEIGHT = TOP + CELL * 10 + 100
 
 WALL = (36, 54, 90)
 FLOOR = (238, 241, 246)
@@ -29,6 +29,7 @@ BOX_DONE = (46, 160, 67)
 PLAYER = (230, 190, 40)
 TEXT = (27, 54, 93)
 WHITE = (255, 255, 255)
+RED = (190, 40, 40)
 
 
 def draw_wall(screen, x, y):
@@ -80,12 +81,17 @@ def draw_player(screen, x, y):
     pygame.draw.line(screen, dark, (cx + 4, cy + 12), (cx + 7, cy + 20), 4)
 
 
-def draw_board(screen, font, ram, moves, won):
+def draw_board(screen, font, ram, moves, status):
     screen.fill(WHITE)
     title = font.render("16-bit SoC · Sokoban · RTL + cocotb", True, TEXT)
     screen.blit(title, (LEFT, 25))
-    sub = font.render(f"Moves: {moves}    Status: {'WIN' if won else 'playing'}",
-                      True, GOAL if won else TEXT)
+    if status == 1:
+        label, color = "WIN", GOAL
+    elif status == 2:
+        label, color = "LOSE", RED
+    else:
+        label, color = "playing", TEXT
+    sub = font.render(f"Moves: {moves}    Status: {label}", True, color)
     screen.blit(sub, (LEFT, 60))
 
     for r in range(10):
@@ -115,8 +121,20 @@ def draw_board(screen, font, ram, moves, won):
                 draw_player(screen, x, y)
             pygame.draw.rect(screen, (190, 198, 210), (x, y, CELL, CELL), 1)
 
-    hint = font.render("WASD / arrows — move, Q — quit", True, TEXT)
-    screen.blit(hint, (LEFT, TOP + CELL * 10 + 20))
+    small = pygame.font.SysFont("Arial", 14)
+    if status == 1:
+        msg1 = small.render("ВЫ ВЫИГРАЛИ! Хотите сначала или выйти из игры?", True, GOAL)
+        msg2 = small.render("R — начать сначала       Q — выйти", True, TEXT)
+        screen.blit(msg1, (LEFT, TOP + CELL * 10 + 12))
+        screen.blit(msg2, (LEFT, TOP + CELL * 10 + 38))
+    elif status == 2:
+        msg1 = small.render("ВЫ ПРОИГРАЛИ! Ящик застрял в углу.", True, RED)
+        msg2 = small.render("Хотите сначала или выйти?  R — сначала  Q — выход", True, TEXT)
+        screen.blit(msg1, (LEFT, TOP + CELL * 10 + 12))
+        screen.blit(msg2, (LEFT, TOP + CELL * 10 + 38))
+    else:
+        hint = small.render("WASD / arrows — move, Q — quit", True, TEXT)
+        screen.blit(hint, (LEFT, TOP + CELL * 10 + 20))
     pygame.display.flip()
 
 
@@ -137,11 +155,11 @@ def read_moves(dut):
         return 0
 
 
-def read_won(dut):
+def read_status(dut):
     try:
-        return int(dut.dut.u_mmio.game_status.value) != 0
+        return int(dut.dut.u_mmio.game_status.value) & 0xFFFF
     except Exception:
-        return False
+        return 0
 
 
 KEYMAP = {
@@ -149,6 +167,7 @@ KEYMAP = {
     pygame.K_s: "s", pygame.K_DOWN: "s",
     pygame.K_a: "a", pygame.K_LEFT: "a",
     pygame.K_d: "d", pygame.K_RIGHT: "d",
+    pygame.K_r: "r",
 }
 
 
@@ -188,10 +207,17 @@ async def test_sokoban_gui(dut):
                     if event.key in (pygame.K_q, pygame.K_ESCAPE):
                         return
                     if event.key in KEYMAP:
-                        pending = KEYMAP[event.key]
+                        key = KEYMAP[event.key]
+                        status_now = read_status(dut)
+                        if status_now == 0 or key in ("r", "q"):
+                            pending = key
 
             if auto_keys and pending is None:
                 pending = auto_keys.pop(0)
+
+            status_now = read_status(dut)
+            if pending is not None and status_now != 0 and pending not in ("r", "q"):
+                pending = None
 
             if pending is not None:
                 try:
@@ -205,7 +231,8 @@ async def test_sokoban_gui(dut):
                     dut.ext_key_strobe.value = 0
                     pending = None
 
-            draw_board(screen, font, read_ram(dut), read_moves(dut), read_won(dut))
+            status_now = read_status(dut)
+            draw_board(screen, font, read_ram(dut), read_moves(dut), status_now)
             if snapshot and auto_quit and frame >= auto_quit - 1:
                 pygame.image.save(screen, snapshot)
 
@@ -217,7 +244,7 @@ async def test_sokoban_gui(dut):
                 pass
 
             if auto_quit and frame >= auto_quit:
-                dut._log.info("auto-quit: moves=%d won=%s", read_moves(dut), read_won(dut))
+                dut._log.info("auto-quit: moves=%d status=%d", read_moves(dut), read_status(dut))
                 return
 
             clock_ui.tick(50)

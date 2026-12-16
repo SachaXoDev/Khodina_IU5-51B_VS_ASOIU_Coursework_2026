@@ -39,6 +39,7 @@ lint:
 	$(IVERILOG) $(FLAGS) -tnull -s tb_binary_search $(RTL_SRCS) sim/tb_binary_search.v
 	$(IVERILOG) $(FLAGS) -tnull -s tb_washing_machine $(RTL_SRCS) sim/tb_washing_machine.v
 	$(IVERILOG) $(FLAGS) -tnull -s tb_sokoban $(RTL_SRCS) sim/tb_sokoban.v
+	$(IVERILOG) $(FLAGS) -tnull -s tb_sokoban_states $(RTL_SRCS) sim/tb_sokoban_states.v
 	$(IVERILOG) $(FLAGS) -tnull -s tb_interactive $(RTL_SRCS) sim/tb_interactive.v
 	@echo ">>> Lint passed: no Icarus warnings."
 
@@ -67,6 +68,8 @@ sim_grade5: assemble
 	@echo "\n=== Running Grade 5 Simulation: Task 18 (Sokoban + PUSH_LOGIC) ==="
 	$(IVERILOG) $(FLAGS) -o sim/tb_sokoban.vvp $(RTL_SRCS) sim/tb_sokoban.v
 	$(VVP) sim/tb_sokoban.vvp
+	$(IVERILOG) $(FLAGS) -o sim/tb_sokoban_states.vvp $(RTL_SRCS) sim/tb_sokoban_states.v
+	$(VVP) sim/tb_sokoban_states.vvp
 
 sim_grade5_lights_out: assemble
 	@echo "\n=== Running Grade 5 Simulation: Task 16 (Lights Out + CROSS_XOR) ==="

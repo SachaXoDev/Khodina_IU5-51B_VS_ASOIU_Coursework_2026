@@ -4,10 +4,10 @@
 // Grid: 10 columns x 10 rows (100 tiles in RAM 0x10 - 0x73) with interior walls
 // MMIO:
 //   0xFF00 : UART Terminal Output
-//   0xFF01 : Keyboard Input (ASCII: 'w', 's', 'a', 'd', 'q')
+//   0xFF01 : Keyboard Input (ASCII: 'w', 's', 'a', 'd', 'r', 'q')
 //   0xFF02 : Keyboard Status (bit 0 = key_available)
 //   0xFF16 : Move Counter  (base 0xFF00 + 22)
-//   0xFF17 : Game Status   (base 0xFF00 + 23, 0 = playing, 1 = victory)
+//   0xFF17 : Game Status   (base 0xFF00 + 23, 0 = playing, 1 = victory, 2 = deadlock/lose)
 // ============================================================================
 
 START:
@@ -60,6 +60,19 @@ WAIT_KEY:
     LDI R3, 81              // 'Q'
     CMP R2, R3
     BEQ DO_QUIT
+
+    // Restart key 'r' or 'R' returns to the initial position
+    LDI R3, 114             // 'r'
+    CMP R2, R3
+    BEQ RESET_GAME
+    LDI R3, 82              // 'R'
+    CMP R2, R3
+    BEQ RESET_GAME
+
+    // After win (status 1) or lose (status 2) ignore movement keys
+    LOAD R4, [R0 + 2]
+    CMP R4, R0
+    BNE WAIT_KEY
 
     // Check 'w' / 'W' (Up: offset = -10)
     LDI R3, 119             // 'w'
@@ -184,6 +197,28 @@ APPLY_NEW_CELL:
     SHR R9, R6, 8           // R9 = new_c2 tile
     ADD R5, R13, R3         // Address of beyond cell
     STORE R9, [R5 + 0]
+
+    // Deadlock: box pushed into a corner 11/18/81/88 cannot be moved out
+    LDI R10, 11
+    CMP R3, R10
+    BEQ SET_LOSE
+    LDI R10, 18
+    CMP R3, R10
+    BEQ SET_LOSE
+    LDI R10, 81
+    CMP R3, R10
+    BEQ SET_LOSE
+    LDI R10, 88
+    CMP R3, R10
+    BEQ SET_LOSE
+    JMP DO_WALK_ONLY
+
+SET_LOSE:
+    LDI R9, 2
+    STORE R9, [R0 + 2]      // RAM[0x02] = 2 (lose)
+    LDI R10, 23
+    ADD R10, R11, R10
+    STORE R9, [R10 + 0]     // MMIO[0xFF17] = 2 (lose)
 
 DO_WALK_ONLY:
     // Write new player tile at target cell (R2):

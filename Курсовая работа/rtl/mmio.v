@@ -37,7 +37,7 @@ module mmio (
     reg [2:0]  cursor_x;          // Cursor X (0xFF15 [2:0])
     reg [2:0]  cursor_y;          // Cursor Y (0xFF15 [5:3])
     reg [15:0] move_counter;      // Moves count (0xFF16)
-    reg [15:0] game_status;       // 0=play, 1=win (0xFF17)
+    reg [15:0] game_status;       // 0=play, 1=win, 2=lose/deadlock (0xFF17)
     reg [15:0] rpn_display;       // RPN Calc display (0xFF20)
     reg [15:0] cycle_timer;       // Clock cycles (0xFFFE)
 
