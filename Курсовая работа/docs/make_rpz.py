@@ -367,6 +367,7 @@ TOC_ENTRIES = [
     ("СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ", 29),
     ("ПРИЛОЖЕНИЕ А. ЛИСТИНГИ КЛЮЧЕВЫХ RTL-МОДУЛЕЙ", 30),
     ("ПРИЛОЖЕНИЕ Б. ЛИСТИНГИ ПРОШИВОК", 39),
+    ("ПРИЛОЖЕНИЕ В. ЛИСТИНГ КРОСС-АССЕМБЛЕРА", 47),
 ]
 for title, page in TOC_ENTRIES:
     par = doc.add_paragraph()
@@ -1042,6 +1043,18 @@ for title, path in [
     h2(title)
     with open(os.path.join(BASE, path), encoding="utf-8") as f:
         code(f.read(), 7.5)
+
+h2("Б.4 Машинный код Sokoban (фрагмент firmware/sokoban.lst)")
+with open(os.path.join(BASE, "firmware", "sokoban.lst"), encoding="utf-8") as f:
+    lst_lines = f.readlines()[:50]
+code("".join(lst_lines), 7.5)
+
+h1("ПРИЛОЖЕНИЕ В. ЛИСТИНГ КРОСС-АССЕМБЛЕРА")
+p("Полный текст двухпроходного ассемблера toolchain/assembler.py. "
+  "Он переводит мнемоники KOCTA-16 в .hex и .lst; поддержаны метки, "
+  "комментарии, псевдоинструкции и директивы данных.")
+with open(os.path.join(BASE, "toolchain", "assembler.py"), encoding="utf-8") as f:
+    code(f.read(), 7.5)
 
 # ---------------------------------------------------------------------------
 # save
