@@ -7,9 +7,11 @@ import subprocess
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
+from lxml import etree
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(BASE, "docs", "Презентация_защита_Вариант16.pptx")
@@ -163,6 +165,22 @@ def box(slide, text, left, top, width, height, size=11, bold=False):
     return shape
 
 
+def arrow(slide, x1, y1, x2, y2, both=False, color=BLUE, width=1.4):
+    conn = slide.shapes.add_connector(
+        MSO_CONNECTOR.STRAIGHT,
+        Inches(x1), Inches(y1), Inches(x2), Inches(y2),
+    )
+    conn.line.color.rgb = color
+    conn.line.width = Pt(width)
+    ln = conn.line._get_or_add_ln()
+    tail = etree.SubElement(ln, qn("a:tailEnd"))
+    tail.set("type", "triangle")
+    if both:
+        head = etree.SubElement(ln, qn("a:headEnd"))
+        head.set("type", "triangle")
+    return conn
+
+
 def table(slide, data, left, top, width, height, col_widths=None, size=11):
     rows, cols = len(data), len(data[0])
     shape = slide.shapes.add_table(rows, cols, Inches(left), Inches(top),
@@ -286,26 +304,34 @@ outer.line.width = Pt(1.2)
 textbox(s, 0.75, 1.4, 3.0, 0.3, "cpu_core", 12, True, NAVY)
 box(s, "PC · IR", 0.8, 1.9, 2.0, 0.9)
 box(s, "Регистры\n16 × 16", 3.0, 1.9, 2.2, 0.9)
-box(s, "АЛУ", 5.6, 1.9, 2.8, 0.9)
+box(s, "АЛУ + PUSH_LOGIC\nADD · SUB · CMP · логика", 5.6, 1.9, 2.8, 0.9, 10)
 box(s, "Автомат\nуправления", 0.8, 3.3, 2.6, 1.1)
-box(s, "PUSH_LOGIC", 5.6, 3.3, 2.8, 1.1)
+box(s, "флаги Z / N", 5.6, 3.3, 2.8, 1.1)
 box(s, "ROM команд\n256 × 16", 9.2, 1.6, 3.5, 1.0)
 box(s, "RAM данных\n256 × 16", 9.2, 2.8, 3.5, 1.0)
 box(s, "MMIO 0xFF00–0xFFFF\nклавиатура · экран · LED", 9.2, 4.1, 3.5, 1.2, 10)
-box(s, "мост play_rtl.py", 5.6, 5.75, 3.3, 0.7, 10)
+box(s, "мост play_rtl.py\nUART/MMIO ↔ терминал", 5.6, 5.75, 3.3, 0.7, 9)
 box(s, "терминал: клавиатура / экран", 9.2, 5.75, 3.5, 0.7, 10)
-textbox(s, 1.65, 2.78, 0.4, 0.5, "↓", 16, True, BLUE)
-textbox(s, 5.15, 2.08, 0.45, 0.5, "↔", 16, True, BLUE)
-textbox(s, 6.8, 2.78, 0.4, 0.5, "↓", 16, True, BLUE)
-textbox(s, 3.45, 3.55, 2.0, 0.5, "сигналы управления", 10, True, BLUE)
-textbox(s, 8.65, 2.0, 0.45, 0.4, "↔", 20, True, BLUE)
-textbox(s, 8.65, 3.2, 0.45, 0.4, "↔", 20, True, BLUE)
-textbox(s, 8.65, 4.5, 0.45, 0.4, "↔", 20, True, BLUE)
-textbox(s, 8.9, 5.82, 0.35, 0.4, "↔", 14, True, BLUE)
-textbox(s, 0.6, 6.6, 12.1, 0.5,
-        "ROM хранит команды, RAM — данные; устройства подключены через MMIO; "
-        "мост к терминалу уже реализован.",
-        12, False, GRAY)
+# внутренние связи процессорного ядра
+arrow(s, 1.8, 2.8, 1.8, 3.3)              # PC/IR -> автомат управления
+arrow(s, 5.2, 2.35, 5.6, 2.35, both=True) # регистры <-> АЛУ
+arrow(s, 7.0, 2.8, 7.0, 3.3)              # АЛУ -> флаги
+arrow(s, 5.6, 3.85, 3.4, 3.85)            # флаги -> автомат управления
+arrow(s, 2.55, 3.3, 4.15, 2.8)            # управление -> регистры
+arrow(s, 3.1, 3.3, 6.5, 2.8)              # управление -> АЛУ
+# внешние связи
+arrow(s, 8.75, 2.1, 9.2, 2.1, both=True)
+arrow(s, 8.75, 3.3, 9.2, 3.3, both=True)
+arrow(s, 8.75, 4.7, 9.2, 4.7, both=True)
+arrow(s, 7.25, 5.5, 7.25, 5.75, both=True)  # ядро/MMIO <-> мост
+arrow(s, 8.9, 6.1, 9.2, 6.1, both=True)
+textbox(s, 0.8, 4.65, 7.6, 0.4,
+        "сигналы управления: регистры · АЛУ · память/MMIO",
+        10, True, BLUE)
+textbox(s, 0.6, 6.55, 12.1, 0.5,
+        "PC адресует ROM, команда идёт в IR; автомат управления задаёт операции АЛУ, "
+        "доступ к регистрам и памяти/MMIO; флаги Z/N возвращаются в автомат.",
+        11, False, GRAY)
 
 # ---------------------------------------------------------------------------
 # 3.5 Core / FSM
