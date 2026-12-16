@@ -1,0 +1,537 @@
+#!/usr/bin/env python3
+"""Build the KOCTA-16 defence presentation (PPTX + PDF)."""
+
+import os
+import shutil
+import subprocess
+
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.util import Inches, Pt
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(BASE, "docs", "Презентация_защита_Вариант16.pptx")
+PDF = OUT.replace(".pptx", ".pdf")
+
+NAVY = RGBColor(0x1B, 0x36, 0x5D)
+BLUE = RGBColor(0x2E, 0x75, 0xB6)
+LIGHT = RGBColor(0xF2, 0xF5, 0xF9)
+GRAY = RGBColor(0x59, 0x59, 0x59)
+WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+GREEN = RGBColor(0x2E, 0x7D, 0x32)
+DARK = RGBColor(0x22, 0x22, 0x22)
+
+prs = Presentation()
+prs.slide_width = Inches(13.333)
+prs.slide_height = Inches(7.5)
+BLANK = prs.slide_layouts[6]
+
+page_no = 0
+
+
+def new_slide(title, subtitle=None):
+    global page_no
+    page_no += 1
+    slide = prs.slides.add_slide(BLANK)
+    # title
+    box = slide.shapes.add_textbox(Inches(0.55), Inches(0.28), Inches(12.2), Inches(0.7))
+    tf = box.text_frame
+    tf.word_wrap = True
+    p = tf.paragraphs[0]
+    p.text = title
+    p.font.name = "Arial"
+    p.font.size = Pt(24)
+    p.font.bold = True
+    p.font.color.rgb = NAVY
+    # accent line
+    line = slide.shapes.add_shape(1, Inches(0.55), Inches(1.0), Inches(12.2), Inches(0.035))
+    line.fill.solid()
+    line.fill.fore_color.rgb = BLUE
+    line.line.fill.background()
+    if subtitle:
+        sb = slide.shapes.add_textbox(Inches(0.55), Inches(1.06), Inches(12.2), Inches(0.4))
+        sp = sb.text_frame.paragraphs[0]
+        sp.text = subtitle
+        sp.font.name = "Arial"
+        sp.font.size = Pt(13)
+        sp.font.color.rgb = GRAY
+    # footer
+    fb = slide.shapes.add_textbox(Inches(0.55), Inches(7.12), Inches(10.5), Inches(0.25))
+    fp = fb.text_frame.paragraphs[0]
+    fp.text = "KOCTA-16 · ВС АСОИУ · Вариант 16"
+    fp.font.name = "Arial"
+    fp.font.size = Pt(9)
+    fp.font.color.rgb = GRAY
+    nb = slide.shapes.add_textbox(Inches(12.1), Inches(7.12), Inches(0.7), Inches(0.25))
+    np = nb.text_frame.paragraphs[0]
+    np.text = str(page_no)
+    np.alignment = PP_ALIGN.RIGHT
+    np.font.name = "Arial"
+    np.font.size = Pt(9)
+    np.font.color.rgb = GRAY
+    return slide
+
+
+def textbox(slide, left, top, width, height, text, size=16, bold=False,
+            color=DARK, align=PP_ALIGN.LEFT, font="Arial"):
+    box = slide.shapes.add_textbox(Inches(left), Inches(top), Inches(width), Inches(height))
+    tf = box.text_frame
+    tf.word_wrap = True
+    tf.margin_left = Inches(0.02)
+    tf.margin_right = Inches(0.02)
+    p = tf.paragraphs[0]
+    p.text = text
+    p.alignment = align
+    p.font.name = font
+    p.font.size = Pt(size)
+    p.font.bold = bold
+    p.font.color.rgb = color
+    return box
+
+
+def bullets(slide, items, left, top, width, height, size=16):
+    box = slide.shapes.add_textbox(Inches(left), Inches(top), Inches(width), Inches(height))
+    tf = box.text_frame
+    tf.word_wrap = True
+    tf.margin_left = Inches(0.02)
+    tf.margin_right = Inches(0.02)
+    first = True
+    for item in items:
+        if isinstance(item, tuple):
+            level, text = item
+        else:
+            level, text = 0, item
+        p = tf.paragraphs[0] if first else tf.add_paragraph()
+        first = False
+        p.text = ("• " if level == 0 else "– ") + text
+        p.level = level
+        p.font.name = "Arial"
+        p.font.size = Pt(size if level == 0 else size - 2)
+        p.font.color.rgb = DARK
+        p.space_after = Pt(5)
+    return box
+
+
+def code(slide, left, top, width, height, text, size=11):
+    shape = slide.shapes.add_shape(1, Inches(left), Inches(top), Inches(width), Inches(height))
+    shape.fill.solid()
+    shape.fill.fore_color.rgb = LIGHT
+    shape.line.color.rgb = RGBColor(0xCC, 0xCC, 0xCC)
+    tf = shape.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = MSO_ANCHOR.TOP
+    tf.margin_left = Inches(0.12)
+    tf.margin_right = Inches(0.08)
+    tf.margin_top = Inches(0.06)
+    tf.margin_bottom = Inches(0.04)
+    first = True
+    for line in text.splitlines():
+        p = tf.paragraphs[0] if first else tf.add_paragraph()
+        first = False
+        p.text = line if line else " "
+        p.alignment = PP_ALIGN.LEFT
+        p.font.name = "Courier New"
+        p.font.size = Pt(size)
+        p.font.color.rgb = DARK
+        p.space_after = Pt(0)
+    return shape
+
+
+def box(slide, text, left, top, width, height, size=11, bold=False):
+    shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(left), Inches(top),
+                                   Inches(width), Inches(height))
+    shape.fill.solid()
+    shape.fill.fore_color.rgb = LIGHT
+    shape.line.color.rgb = NAVY
+    shape.line.width = Pt(1.0)
+    tf = shape.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    tf.margin_left = Inches(0.05)
+    tf.margin_right = Inches(0.05)
+    tf.margin_top = Inches(0.02)
+    tf.margin_bottom = Inches(0.02)
+    p = tf.paragraphs[0]
+    p.text = text
+    p.alignment = PP_ALIGN.CENTER
+    p.font.name = "Arial"
+    p.font.size = Pt(size)
+    p.font.bold = bold
+    p.font.color.rgb = DARK
+    return shape
+
+
+def table(slide, data, left, top, width, height, col_widths=None, size=11):
+    rows, cols = len(data), len(data[0])
+    shape = slide.shapes.add_table(rows, cols, Inches(left), Inches(top),
+                                   Inches(width), Inches(height))
+    tbl = shape.table
+    if col_widths:
+        for i, w in enumerate(col_widths):
+            tbl.columns[i].width = Inches(w)
+    for r, row in enumerate(data):
+        for c, value in enumerate(row):
+            cell = tbl.cell(r, c)
+            cell.text = str(value)
+            cell.margin_left = Inches(0.05)
+            cell.margin_right = Inches(0.04)
+            cell.margin_top = Inches(0.02)
+            cell.margin_bottom = Inches(0.02)
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = NAVY if r == 0 else (LIGHT if r % 2 == 0 else WHITE)
+            for p in cell.text_frame.paragraphs:
+                p.font.name = "Arial"
+                p.font.size = Pt(size)
+                p.font.bold = (r == 0)
+                p.font.color.rgb = WHITE if r == 0 else DARK
+                p.alignment = PP_ALIGN.CENTER
+    return shape
+
+
+# ---------------------------------------------------------------------------
+# 1. Title
+# ---------------------------------------------------------------------------
+slide = prs.slides.add_slide(BLANK)
+# top band
+band = slide.shapes.add_shape(1, 0, 0, prs.slide_width, Inches(0.55))
+band.fill.solid(); band.fill.fore_color.rgb = NAVY; band.line.fill.background()
+textbox(slide, 0.8, 0.9, 11.7, 0.5,
+        "Курсовой проект по дисциплине «Вычислительные средства АСОИУ»",
+        18, False, GRAY)
+textbox(slide, 0.8, 1.45, 11.7, 2.1,
+        "Разработка 16-разрядной системы\n"
+        "на кристалле KOCTA-16\n"
+        "с аппаратным ускорителем Sokoban",
+        28, True, NAVY)
+textbox(slide, 0.8, 3.6, 11.7, 0.5, "Вариант № 16", 20, True, BLUE)
+textbox(slide, 0.8, 4.25, 11.7, 1.2,
+        "Ходина А. П. · группа ИУ5-51Б\n"
+        "Руководитель: преподаватель кафедры ИУ5 Земляков В. Н. / Маслеников К. Ю.",
+        15, False, DARK)
+textbox(slide, 0.8, 6.1, 11.7, 0.4, "Защита: 17.12.2026", 14, False, GRAY)
+page_no = 1
+
+# ---------------------------------------------------------------------------
+# 2. Task
+# ---------------------------------------------------------------------------
+s = new_slide("Задание варианта № 16: три уровня")
+table(s, [
+    ["Уровень", "Задача", "Что сделано", "Проверка"],
+    ["«3»", "№ 16. Бинарный поиск", "Поиск в массиве из 16 элементов в RAM", "3/3 сценария"],
+    ["«4»", "№ 23. Стиральная машина", "FSM: 5 этапов, LEDs, таймер, MMIO", "3/3 сценария"],
+    ["«5»", "№ 18. Sokoban", "Поле 10×10, PUSH_LOGIC, интерактивная игра", "3/3 сценария"],
+], 0.7, 1.5, 11.9, 3.4, [1.3, 3.5, 5.2, 1.9], 14)
+textbox(s, 0.7, 5.3, 11.9, 0.9,
+        "Все три задания выполнены и проверены на RTL-модели. "
+        "Плюс собственный ассемблер и интерактивный мост «терминал — Verilog».",
+        16, True, GREEN)
+
+# ---------------------------------------------------------------------------
+# 3. Architecture
+# ---------------------------------------------------------------------------
+s = new_slide("Архитектура SoC KOCTA-16")
+
+outer = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.55), Inches(1.35),
+                           Inches(8.2), Inches(4.15))
+outer.fill.background()
+outer.line.color.rgb = NAVY
+outer.line.width = Pt(1.2)
+textbox(s, 0.75, 1.4, 3.0, 0.3, "cpu_core", 12, True, NAVY)
+box(s, "PC · IR", 0.8, 1.9, 2.0, 0.9)
+box(s, "Register file\n16 × 16", 3.0, 1.9, 2.2, 0.9)
+box(s, "ALU", 5.6, 1.9, 2.8, 0.9)
+box(s, "FSM control", 0.8, 3.3, 2.6, 1.1)
+box(s, "PUSH_LOGIC", 5.6, 3.3, 2.8, 1.1)
+box(s, "ROM\n256 × 16", 9.2, 1.6, 3.5, 1.0)
+box(s, "RAM\n256 × 16", 9.2, 2.8, 3.5, 1.0)
+box(s, "MMIO 0xFF00–0xFFFF\nUART · keys · LEDs · timer", 9.2, 4.1, 3.5, 1.2, 10)
+box(s, "мост play_rtl.py", 5.6, 5.75, 3.3, 0.7, 10)
+box(s, "терминал: клавиатура / экран", 9.2, 5.75, 3.5, 0.7, 10)
+textbox(s, 8.65, 2.0, 0.45, 0.4, "↔", 20, True, BLUE)
+textbox(s, 8.65, 3.2, 0.45, 0.4, "↔", 20, True, BLUE)
+textbox(s, 8.65, 4.5, 0.45, 0.4, "↔", 20, True, BLUE)
+textbox(s, 8.9, 5.82, 0.35, 0.4, "↔", 14, True, BLUE)
+textbox(s, 0.6, 6.6, 12.1, 0.5,
+        "Гарвардская память: ROM и RAM раздельно; MMIO — через LOAD/STORE; "
+        "мост уже реализован, а не планируется.",
+        12, False, GRAY)
+
+# ---------------------------------------------------------------------------
+# 4. ISA
+# ---------------------------------------------------------------------------
+s = new_slide("Система команд KOCTA-16")
+bullets(s, [
+    "16 регистров × 16 бит, R0 всегда равен 0",
+    "Форматы: R, I, M, B, S, SYS",
+    "Флаги Z и N обновляются АЛУ",
+    "Переходы: BEQ, BNE, BLT, BGE, JMP, CALL, RET",
+    "Опкод 0xE: PUSH_LOGIC или HALT (при Rd = R0)",
+], 0.6, 1.45, 5.4, 4.8, 14)
+table(s, [
+    ["Код", "Команда", "Назначение"],
+    ["0x1", "ADD", "Сложение"],
+    ["0x6", "CMP", "Сравнение"],
+    ["0x7", "LDI", "Загрузка константы"],
+    ["0x9", "LOAD", "Чтение RAM/MMIO"],
+    ["0xA", "STORE", "Запись RAM/MMIO"],
+    ["0xB", "BRANCH", "Переходы и вызовы"],
+    ["0xE", "PUSH_LOGIC", "Ускоритель Sokoban"],
+    ["0xF", "CROSS_XOR", "Дополнительный ускоритель"],
+], 6.3, 1.45, 6.3, 4.6, [0.9, 2.2, 3.0], 12)
+
+# ---------------------------------------------------------------------------
+# 5. Memory / MMIO
+# ---------------------------------------------------------------------------
+s = new_slide("Память и MMIO")
+table(s, [
+    ["Адрес", "Назначение"],
+    ["0x0000–0x00FF", "RAM: переменные, массив, поле Sokoban"],
+    ["0xFF00", "UART_TX — вывод символа"],
+    ["0xFF01 / 0xFF02", "KEY_DATA / KEY_STATUS"],
+    ["0xFF10–0xFF14", "LED0–LED4 (этапы)"],
+    ["0xFF16 / 0xFF17", "MOVE_COUNTER / GAME_STATUS"],
+    ["0xFF20", "TIMER / числовой дисплей"],
+    ["0xFFFE / 0xFFFF", "CYCLE_TIMER / HALT_SIM"],
+], 0.6, 1.45, 7.2, 4.6, [3.0, 4.0], 12)
+bullets(s, [
+    "LOAD/STORE работают с RAM и MMIO по адресу",
+    "Старший байт 0xFF выбирает MMIO",
+    "Клавиатура: чтение 0xFF01 сбрасывает флаг",
+    "Всё, что видит игра, — регистры MMIO",
+], 8.1, 1.6, 4.6, 4.2, 14)
+
+# ---------------------------------------------------------------------------
+# 6. Core / FSM
+# ---------------------------------------------------------------------------
+s = new_slide("Процессорное ядро и автомат управления")
+table(s, [
+    ["Состояние", "Действие", "Переход"],
+    ["S_FETCH", "IR ← ROM[PC]", "S_EXECUTE"],
+    ["S_EXECUTE", "АЛУ, переходы, STORE", "S_FETCH / S_MEM_READ"],
+    ["S_MEM_READ", "Rd ← MEM[адрес]", "S_FETCH"],
+    ["S_HALTED", "Останов", "—"],
+], 0.6, 1.5, 7.4, 2.8, [1.8, 3.0, 2.6], 13)
+bullets(s, [
+    "Ядро: PC, IR, регистровый файл, АЛУ, FSM",
+    "Адрес данных = база + 4-битное смещение",
+    "LOAD — дополнительный такт памяти",
+    "Без конвейера и кэша: проще, но CPI > 1",
+], 8.2, 1.6, 4.6, 4.0, 14)
+textbox(s, 0.6, 5.1, 12.0, 0.8,
+        "Решение: многотактный автомат снижает риск гонок и упрощает отладку; "
+        "цена — больше тактов на команду.", 13, False, GRAY)
+
+# ---------------------------------------------------------------------------
+# 7. PUSH_LOGIC
+# ---------------------------------------------------------------------------
+s = new_slide("Аппаратный ускоритель PUSH_LOGIC")
+bullets(s, [
+    "Входы: c1 — клетка перед игроком, c2 — за ящиком",
+    "c1 проходима → статус 1, обычный шаг",
+    "c1 = ящик и c2 свободна → статус 2, толкание",
+    "Стена или занятая c2 → статус 0, отказ",
+    "Результат: Rd = {new_c2, 00, status}",
+], 0.6, 1.45, 6.4, 4.4, 14)
+code(s, 7.2, 1.45, 5.5, 3.7,
+     "if (c1_is_walkable) begin\n"
+     "  status = 1; new_c1 = PLAYER; end\n"
+     "else if (c1_is_box && c2_is_free) begin\n"
+     "  status = 2; new_c2 = BOX; end\n"
+     "else begin\n"
+     "  status = 0; end\n"
+     "res = {new_c2, 2'b00, status};", 10)
+textbox(s, 0.6, 5.8, 12.0, 0.8,
+        "Сам ускоритель комбинационный: 1 такт. Полная инструкция проходит "
+        "выборку и исполнение в многотактном автомате.", 12, False, GRAY)
+
+# ---------------------------------------------------------------------------
+# 8. Toolchain
+# ---------------------------------------------------------------------------
+s = new_slide("Инструментарий: двухпроходный ассемблер")
+bullets(s, [
+    "Первый проход: метки, комментарии, таблица символов",
+    "Второй проход: кодирование команд и подстановка адресов",
+    "Псевдоинструкции: MOV, CLR, LI, HALT, JMP, RET",
+    "Выход: .hex для $readmemh и .lst для проверки",
+], 0.6, 1.45, 6.1, 4.6, 14)
+code(s, 6.9, 1.45, 5.8, 2.6,
+     "[05]  6032  CMP  R3, R2\n"
+     "[06]  B214  BLT  NOT_FOUND\n"
+     "[07]  1423  ADD  R4, R2, R3\n"
+     "[08]  D441  SHR  R4, R4, 1", 11)
+textbox(s, 6.9, 4.3, 5.8, 0.8,
+        "python3 toolchain/assembler.py asm/grade3_binary_search.asm ...",
+        10, False, GRAY, font="Courier New")
+
+# ---------------------------------------------------------------------------
+# 9. Binary search
+# ---------------------------------------------------------------------------
+s = new_slide("Задача № 16: бинарный поиск")
+textbox(s, 0.6, 1.35, 12.2, 0.6,
+        "До: A = [10, 20, 35, 42, 55, 68, 77, 89, 99, 120, 150, 200, 310, 450, 500, 999], TARGET = 77",
+        12, False)
+table(s, [
+    ["Шаг", "LOW", "HIGH", "MID", "A[MID]", "Решение"],
+    ["1", "0", "15", "7", "89", "77 < 89 → HIGH = 6"],
+    ["2", "0", "6", "3", "42", "77 > 42 → LOW = 4"],
+    ["3", "4", "6", "5", "68", "77 > 68 → LOW = 6"],
+    ["4", "6", "6", "6", "77", "77 = 77 → FOUND"],
+], 0.6, 2.1, 12.1, 2.5, [1.0, 1.2, 1.2, 1.2, 2.0, 5.0], 12)
+textbox(s, 0.6, 5.1, 12.0, 0.9,
+        "После: RAM[0x01] = 6, HALT. Для отсутствующего 50: HIGH < LOW → 0xFFFF.",
+        15, True, GREEN)
+textbox(s, 0.6, 5.9, 12.0, 0.5,
+        "Проверка: 3 вектора (77, 10, 50) — 3/3 PASSED.", 13, False, GRAY)
+
+# ---------------------------------------------------------------------------
+# 10. Washing machine
+# ---------------------------------------------------------------------------
+s = new_slide("Задача № 23: контроллер стиральной машины")
+table(s, [
+    ["Этап", "Режим", "LED", "Таймер"],
+    ["1", "Залив воды", "0x01", "3 → 2 → 1"],
+    ["2", "Стирка", "0x02", "4 → 3 → 2 → 1"],
+    ["3", "Слив", "0x04", "2 → 1"],
+    ["4", "Отжим", "0x08", "3 → 2 → 1"],
+    ["5", "Готовность", "0x10", "0, HALT"],
+], 0.6, 1.5, 7.6, 3.6, [1.1, 2.7, 1.5, 2.3], 13)
+bullets(s, [
+    "До: LED = 0x00, таймер = 0",
+    "Каждый этап выставляет свою маску LED",
+    "Таймер идёт 3→2→1 или 4→3→2→1",
+    "Сброс на этапе 3 → LED = 0 → цикл заново",
+], 8.4, 1.6, 4.4, 4.0, 14)
+textbox(s, 0.7, 5.5, 12.0, 0.7,
+        "После: LED = 0x10, таймер = 0, HALT. Проверка: 3/3 сценария.", 15, True, GREEN)
+
+# ---------------------------------------------------------------------------
+# 11. Sokoban
+# ---------------------------------------------------------------------------
+s = new_slide("Задача № 18: Sokoban и PUSH_LOGIC")
+before = [
+    "##########",
+    "#·@······#",
+    "#··##····#",
+    "#··##··.·#",
+    "#········#",
+    "#···$····#",
+    "#··##····#",
+    "#··##····#",
+    "#········#",
+    "##########",
+]
+after = [
+    "##########",
+    "#········#",
+    "#··##····#",
+    "#··##··*·#",
+    "#······@·#",
+    "#········#",
+    "#··##····#",
+    "#··##····#",
+    "#········#",
+    "##########",
+]
+code(s, 0.5, 1.35, 2.7, 3.25, "\n".join(before), 12)
+textbox(s, 0.5, 4.7, 2.7, 0.3, "До: ходов 0", 11, True)
+code(s, 3.4, 1.35, 2.7, 3.25, "\n".join(after), 12)
+textbox(s, 3.4, 4.7, 2.7, 0.3, "После: ходов 12, победа", 11, True)
+table(s, [
+    ["Ходы", "Клавиши", "Что произошло"],
+    ["1–4", "s", "спуск по левому коридору"],
+    ["5", "d", "подошёл к ящику"],
+    ["6–8", "d d d", "толчки вправо"],
+    ["9–10", "s d", "обход и позиция под ящиком"],
+    ["11–12", "w w", "толчки вверх, ящик на цели"],
+], 6.4, 1.4, 6.8, 3.3, [1.2, 1.5, 4.1], 11)
+textbox(s, 0.5, 5.5, 12.2, 0.8,
+        "На ходах 6–8 и 11–12 работает PUSH_LOGIC. После: '*' и GAME_STATUS = 1. "
+        "Проверка: победа, стена, частичный путь — 3/3.", 13, True, GREEN)
+
+# ---------------------------------------------------------------------------
+# 12. Bridge
+# ---------------------------------------------------------------------------
+s = new_slide("Интерактивный мост к RTL")
+code(s, 0.6, 1.4, 12.0, 2.2,
+     "клавиатура → play_rtl.py → stdin → tb_interactive.v\n"
+     "                                      ↓\n"
+     "                         ext_key_data / ext_key_strobe\n"
+     "                                      ↓\n"
+     "                         cpu_core → MMIO[0xFF01]\n"
+     "UART MMIO[0xFF00] → play_rtl.py → кадр 10×10 в терминале", 11)
+bullets(s, [
+    "Симулятор блокируется в $fgetc на такте опроса MMIO[0xFF02]",
+    "Модельное время стоит — темп задаёт человек",
+    "Python только мост; инструкции исполняет vvp",
+    "Проверка: ps показывает vvp, SokobanEmulator не используется",
+], 0.6, 3.9, 12.0, 2.3, 14)
+textbox(s, 0.6, 6.2, 12.0, 0.4, "make play", 16, True, BLUE)
+
+# ---------------------------------------------------------------------------
+# 13. Test results
+# ---------------------------------------------------------------------------
+s = new_slide("Результаты тестирования")
+table(s, [
+    ["Задача", "Команда", "Результат"],
+    ["Бинарный поиск", "make sim_grade3", "3/3: 77→6, 10→0, 50→0xFFFF"],
+    ["Стиральная машина", "make sim_grade4", "3/3: полный цикл + 2 сброса"],
+    ["Sokoban", "make sim_grade5", "3/3: победа, стена, часть"],
+    ["Интерактивно", "make play", "Победа за 12 ходов, Q — HALT"],
+], 0.6, 1.4, 10.8, 2.8, [3.0, 3.0, 4.8], 12)
+textbox(s, 0.6, 4.4, 10.8, 0.8,
+        "Каждый тестбенч печатает шаги: LOW/HIGH/MID, stage/LED/timer, key/pos/moves.",
+        13, False, GRAY)
+textbox(s, 0.6, 5.1, 12.0, 0.4,
+        "make sim_all — все сценарии PASSED", 15, True, GREEN)
+code(s, 0.6, 5.6, 12.0, 1.3,
+     "LOW=0 HIGH=15 MID=7 A[MID]=89      stage 2: WASH, LED=0x02, timer=4\n"
+     "key 's': pos=22, moves=1, won=0   key 'w' in wall: pos=12, moves=0", 10)
+
+# ---------------------------------------------------------------------------
+# 14. Conclusions
+# ---------------------------------------------------------------------------
+s = new_slide("Выводы")
+bullets(s, [
+    "Спроектирована 16-разрядная SoC KOCTA-16 на Verilog",
+    "Собственная ISA, память, MMIO и ассемблер",
+    "Реализованы все три задачи варианта № 16",
+    "PUSH_LOGIC ускоряет проверку хода Sokoban",
+    "Интерактивная игра идёт на настоящей RTL-модели",
+    "Проверено по три сценария на задачу",
+], 0.7, 1.5, 7.2, 4.6, 16)
+code(s, 8.2, 1.5, 4.5, 2.4,
+     "Ограничения:\n"
+     "• без конвейера и кэша\n"
+     "• LUT/FF и Fmax — оценка\n"
+     "• 3 сценария, не полный перебор", 12)
+
+# ---------------------------------------------------------------------------
+# 15. Q&A
+# ---------------------------------------------------------------------------
+s = new_slide("Вопросы, к которым готовы")
+bullets(s, [
+    "Почему 16 бит? Достаточно для задач, адресов и кодов клеток; проще дешифрация.",
+    "Почему гарвардская память? Нет конфликта выборки команды и данных.",
+    "Чем RTL отличается от Python-эмулятора? vvp исполняет Verilog; Python — только терминал.",
+    "PUSH_LOGIC за один такт? Блок комбинационный; полная инструкция — выборка + исполнение.",
+    "Как работает MMIO? LOAD/STORE по адресам 0xFFxx, без отдельных команд ввода-вывода.",
+    "Что проверяют тесты? По три сценария на задачу, с пошаговым логом.",
+], 0.7, 1.5, 11.9, 5.0, 14)
+
+prs.save(OUT)
+print("PPTX saved:", OUT)
+
+try:
+    subprocess.run(["soffice", "--headless", "--convert-to", "pdf",
+                    "--outdir", os.path.dirname(OUT), OUT],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print("PDF saved:", PDF)
+    for dest in (os.path.expanduser("~/Desktop/Презентация_защита_Вариант16.pdf"),
+                 os.path.expanduser("~/асоиу/Презентация_защита_Вариант16.pdf")):
+        shutil.copy2(PDF, dest)
+        print("Copied:", dest)
+except Exception as exc:
+    print("PDF conversion failed:", exc)
