@@ -1,4 +1,4 @@
-"""Fill the MGTU title/assignment DOCX template for this coursework."""
+"""Fill the MGTU coursework template (title, assignment, calendar)."""
 
 from copy import deepcopy
 from docx.oxml.ns import qn
@@ -14,76 +14,98 @@ def _set(node, text):
         del node.attrib[XML_SPACE]
 
 
-def fill_title_assignment(doc, supervisor="Маслеников К. Ю."):
-    """Edit all text fields of the imported title + assignment template.
+def _set_cell(cell, text):
+    p = cell.paragraphs[0]
+    for r in list(p.runs):
+        p._p.remove(r._r)
+    p.add_run(text)
 
-    The template is changed in place; all fonts, lines, tables, margins and
-    images are preserved exactly.
+
+def fill_title_assignment(doc, supervisor="Маслеников К. Ю."):
+    """Edit title, assignment and calendar pages of the imported template.
+
+    Fonts, margins, emblem, lines, table geometry and paragraph formatting
+    are preserved exactly as in the template.
     """
     ts = doc.element.body.findall(".//" + qn("w:t"))
 
-    # Page 1 — title page
-    _set(ts[11], "РАСЧЁТНО-ПОЯСНИТЕЛЬНАЯ ЗАПИСКА")
-    _set(ts[13], "Ходина ")
-    _set(ts[14], "А. П.")
-    _set(ts[16], "ИУ5-51Б")
-    for i in (17, 18, 19):
+    # ------------------ Page 1: title page ------------------
+    _set(ts[16], "Разработка 16-разрядной системы")
+    _set(ts[17], "на кристалле с аппаратным")
+    _set(ts[18], "ускорителем Sokoban")
+    _set(ts[20], "ИУ5-51Б")
+    _set(ts[21], "Ходина А. П.")
+    # supervisor name in the template is split into runs (К . Ю . Маслеников)
+    _set(ts[31], "Маслеников")
+
+    # ------------------ Page 2: assignment ------------------
+    _set(ts[59], "ИУ5-51Б ")
+    _set(ts[60], "Ходина А. П. ___________________ ")
+    _set(ts[64], "Разработка 16-разрядной системы на кристалле")
+    _set(ts[65], "с аппаратным ускорителем Sokoban")
+
+    _set(ts[71], "Вариант 16. Процессор Verilog, память и периферия MMIO.")
+    for i in (72, 73, 74):
         _set(ts[i], "")
-    _set(ts[20], "Дисциплина")
-    _set(ts[21], "Вычислительные средства АСОИУ")
-    _set(ts[22], "Тема ")
-    _set(ts[23], "работы")
-    _set(ts[24], "Разработка 16-разрядной системы на кристалле")
-    _set(ts[25], "с аппаратным ускорителем Sokoban")
-    _set(ts[27], "ИУ5-51Б")
-    _set(ts[28], "")
-    _set(ts[29], "Ходина ")
-    _set(ts[30], "А. П.")
-    _set(ts[40], "Руководитель проекта")
-    _set(ts[41], supervisor)
+    _set(ts[75], "Реализовать бинарный поиск и стиральную машину на ассемблере.")
+    _set(ts[76], "Реализовать Sokoban с PUSH_LOGIC и случайным стартом.")
+    for i in (77, 78):
+        _set(ts[i], "")
+    _set(ts[79], "Проверить программы в симуляции и управление с клавиатуры.")
+    _set(ts[80], "Оформить РПЗ, презентацию и печатные документы.")
 
-    # Page 2 — assignment
-    _set(ts[64], "на выполнение курсового проекта")
-    _set(ts[65], "«Вычислительные средства АСОИУ»")
-    _set(ts[66], "(Дисциплина)")
-    _set(ts[67], "Студент  Ходина А. П. ")
-    _set(ts[68], "2")
-    _set(ts[69], "курса группы")
-    _set(ts[70], "ИУ5-51Б")
-    _set(ts[75], "«02»")
-    _set(ts[76], "ноября")
-    _set(ts[77], "2026 г. по")
-    _set(ts[78], "«17»")
-    _set(ts[79], "декабря")
-    _set(ts[80], "2026 г.")
-    _set(ts[85], "Руководитель курсового проекта от кафедры:")
-    _set(ts[86], supervisor)
+    _set(ts[83], "61")
+    _set(ts[93], "Ходина А. П.")
+    _set(ts[99], supervisor)
 
-    items = [
-        "Проанализировать задание и сформулировать технические требования.",
-        "Спроектировать архитектуру процессора: регистры, форматы команд, карту памяти и MMIO.",
-        "Реализовать процессорное ядро, память и контроллер периферии на языке Verilog.",
-        "Разработать двухпроходный кросс-ассемблер и дизассемблер.",
-        "Реализовать бинарный поиск, контроллер стиральной машины и Sokoban.",
-        "Разработать аппаратный ускоритель PUSH_LOGIC и встроить его в АЛУ.",
-        "Реализовать интерактивный мост «терминал — RTL-симулятор».",
-        "Провести верификацию, оценить ресурсы и оформить РПЗ.",
-    ]
-    for i, item in enumerate(items[:7]):
-        _set(ts[89 + i], item)
-    par95 = ts[95].getparent().getparent()
-    newp = deepcopy(par95)
-    newts = newp.findall(".//" + qn("w:t"))
-    _set(newts[0], items[7])
-    for extra in newts[1:]:
-        _set(extra, "")
-    par95.addnext(newp)
+    # Date of issue in the assignment table: « 02 » ноября 2026 г.
+    # Unique cells of row 25: label, «, day, », month, 202, year digit, г.
+    row25 = doc.tables[5].rows[25]
+    unique = []
+    seen = set()
+    for cell in row25.cells:
+        if cell._tc not in seen:
+            seen.add(cell._tc)
+            unique.append(cell)
+    if len(unique) >= 8:
+        _set_cell(unique[2], "02")
+        _set_cell(unique[4], "ноября")
+        _set_cell(unique[5], "2026")
+        _set_cell(unique[6], "")
+        _set_cell(unique[7], "г.")
 
-    _set(ts[97], "«02»")
-    _set(ts[98], "ноября")
-    _set(ts[100], "Руководитель проекта")
-    _set(ts[102], supervisor)
+    # ------------------ Page 3: calendar plan ------------------
+    _set(ts[118], "Ходина А. П. ___________________ ")
+    _set(ts[121], "Разработка 16-разрядной системы на кристалле")
+    _set(ts[122], "с аппаратным ускорителем Sokoban")
 
-    # Remove yellow placeholder highlighting inherited from the template.
+    stages = {
+        133: "Задание на выполнение курсовой работы",
+        137: "Разработка процессора, памяти и MMIO",
+        141: "Ассемблер и программы варианта № 16",
+        145: "Аппаратный PUSH_LOGIC и игра Sokoban",
+        149: "Оформление РПЗ, презентации и печати",
+        153: "Защита курсовой работы",
+    }
+    for idx, text in stages.items():
+        _set(ts[idx], text)
+
+    dates = {
+        134: "02.11–08.11",
+        138: "09.11–22.11",
+        142: "16.11–29.11",
+        146: "30.11–06.12",
+        150: "07.12–16.12",
+        154: "17.12.2026",
+    }
+    for idx, text in dates.items():
+        _set(ts[idx], text)
+    for idx in (135, 139, 143, 147, 151, 155):
+        _set(ts[idx], "")
+
+    # Remove yellow highlighting/shading inherited from template placeholders.
     for hl in doc.element.body.findall(".//" + qn("w:highlight")):
         hl.getparent().remove(hl)
+    for shd in doc.element.body.findall(".//" + qn("w:shd")):
+        if (shd.get(qn("w:fill")) or "").upper() == "FFFF00":
+            shd.getparent().remove(shd)
