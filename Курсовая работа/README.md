@@ -178,6 +178,32 @@ make sim_all    | tee all_tests.log
 
 ---
 
+## Волновые диаграммы
+
+После `make sim_all` создаются VCD-файлы:
+
+- `sim/waveform_binary_search.vcd`
+- `sim/waveform_washing_machine.vcd`
+- `sim/waveform_sokoban.vcd`
+
+Открыть в GTKWave:
+
+```bash
+gtkwave sim/waveform_binary_search.vcd
+```
+
+Если GTKWave нет (например, Apple Silicon), подойдёт Surfer — он читает те же VCD:
+
+```bash
+brew install surfer
+surfer sim/waveform_binary_search.vcd
+```
+
+Готовые PNG-диаграммы лежат в `docs/waveform_binary_search.png` и
+`docs/waveform_sokoban_input.png`, они же вставлены в РПЗ.
+
+---
+
 ## Ограничения
 
 - ядро многотактное, без конвейера и кэша;
