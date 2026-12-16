@@ -1,5 +1,6 @@
 [dumpfile] "sim/waveform_binary_search.vcd"
-[timestart] 0
+[timestart] 275000
+*-12.887220 285000
 [size] 1400 800
 [pos] -1 -1
 [sst_width] 320
