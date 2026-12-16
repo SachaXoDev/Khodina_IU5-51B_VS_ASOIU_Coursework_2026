@@ -16,7 +16,7 @@ FLAGS = -Wall -g2012
 RTL_SRCS = rtl/push_logic.v rtl/cross_xor.v rtl/alu.v rtl/register_file.v \
            rtl/cpu_core.v rtl/memory_top.v rtl/mmio.v rtl/soc_top.v
 
-all: assemble sim_all
+all: assemble verify_asm lint sim_all
 
 # Assemble all assembly programs into machine code
 assemble:
@@ -28,6 +28,19 @@ assemble:
 	$(PYTHON) toolchain/assembler.py asm/grade5_sokoban.asm firmware/sokoban.hex firmware/sokoban.lst
 	$(PYTHON) toolchain/assembler.py asm/grade5_lights_out.asm firmware/lights_out.hex firmware/lights_out.lst
 	@echo ">>> All firmware successfully assembled."
+
+# Cross-verification: known encodings + regeneration of all firmware images
+verify_asm: assemble
+	$(PYTHON) toolchain/verify_assembler.py
+
+# RTL lint: compile the SoC and main testbenches with all Icarus warnings
+lint:
+	$(IVERILOG) $(FLAGS) -tnull -s soc_top $(RTL_SRCS)
+	$(IVERILOG) $(FLAGS) -tnull -s tb_binary_search $(RTL_SRCS) sim/tb_binary_search.v
+	$(IVERILOG) $(FLAGS) -tnull -s tb_washing_machine $(RTL_SRCS) sim/tb_washing_machine.v
+	$(IVERILOG) $(FLAGS) -tnull -s tb_sokoban $(RTL_SRCS) sim/tb_sokoban.v
+	$(IVERILOG) $(FLAGS) -tnull -s tb_interactive $(RTL_SRCS) sim/tb_interactive.v
+	@echo ">>> Lint passed: no Icarus warnings."
 
 # Run all testbenches
 sim_all: sim_grade3 sim_grade4 sim_grade5
@@ -89,4 +102,4 @@ clean:
 	rm -f sim/*.vvp sim/*.vcd
 	rm -f /tmp/*.vvp
 
-.PHONY: all assemble sim_all sim_grade3 sim_grade4 sim_grade4_rpn sim_grade5 sim_grade5_lights_out sim_interactive play play_emu play_gui setup_gui play_lights_out clean
+.PHONY: all assemble verify_asm lint sim_all sim_grade3 sim_grade4 sim_grade4_rpn sim_grade5 sim_grade5_lights_out sim_interactive play play_emu play_gui setup_gui play_lights_out clean

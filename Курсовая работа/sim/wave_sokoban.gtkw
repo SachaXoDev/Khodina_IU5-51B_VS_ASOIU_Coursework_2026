@@ -1,0 +1,15 @@
+[dumpfile] "sim/waveform_sokoban.vcd"
+[timestart] 0
+[size] 1400 800
+[pos] -1 -1
+[sst_width] 320
+[signals_width] 260
+[sst_expanded] 1
+[sst_vpaned_height] 500
+@28
+tb_sokoban.clk
+tb_sokoban.ext_key_strobe
+tb_sokoban.dut.u_mmio.key_available
+tb_sokoban.ext_moves_count[15:0]
+tb_sokoban.ext_game_won
+tb_sokoban.dut.u_cpu.u_alu.push_logic_res[15:0]

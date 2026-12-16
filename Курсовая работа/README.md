@@ -63,6 +63,13 @@ make assemble
 
 Появятся `firmware/*.hex` и `firmware/*.lst`.
 
+Проверка транслятора и RTL:
+
+```bash
+make verify_asm   # 26 контрольных кодов + сверка 5 образов прошивок
+make lint         # iverilog -Wall по SoC и основным тестбенчам
+```
+
 ### 2. Прогнать все тесты
 
 ```bash
@@ -154,6 +161,7 @@ Makefile     — сборка, тесты и запуск
 
 ## Документы
 
+- `docs/ISA_MANUAL.md` — спецификация ISA KOCTA-16, синхронизированная с RTL и РПЗ;
 - `docs/Ходина_ИУ5_51Б_РПЗ_ВС_АСОИУ_Вариант16.docx` / `.pdf` — РПЗ;
 - `docs/Демонстрация_работы_Вариант16.pdf` — примеры «до → этапы → после»;
 - `docs/Презентация_защита_Вариант16.pptx` / `.pdf` — презентация к защите;
@@ -166,6 +174,8 @@ Makefile     — сборка, тесты и запуск
 ## Проверки, которые можно повторить
 
 ```bash
+make verify_asm
+make lint
 make sim_grade3 | tee grade3.log
 make sim_grade4 | tee grade4.log
 make sim_grade5 | tee grade5.log

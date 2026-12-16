@@ -1,0 +1,17 @@
+[dumpfile] "sim/waveform_binary_search.vcd"
+[timestart] 0
+[size] 1400 800
+[pos] -1 -1
+[sst_width] 320
+[signals_width] 260
+[sst_expanded] 1
+[sst_vpaned_height] 500
+@28
+tb_binary_search.clk
+tb_binary_search.dut.u_cpu.current_pc[7:0]
+tb_binary_search.dut.u_cpu.state[1:0]
+tb_binary_search.dut.cpu_mem_re
+tb_binary_search.dut.cpu_mem_we
+tb_binary_search.dut.cpu_mem_addr[15:0]
+tb_binary_search.dut.cpu_mem_rdata[15:0]
+tb_binary_search.dut.u_cpu.alu_result[15:0]

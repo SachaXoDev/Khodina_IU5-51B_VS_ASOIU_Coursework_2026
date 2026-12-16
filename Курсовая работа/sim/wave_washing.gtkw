@@ -1,0 +1,15 @@
+[dumpfile] "sim/waveform_washing_machine.vcd"
+[timestart] 0
+[size] 1400 800
+[pos] -1 -1
+[sst_width] 320
+[signals_width] 260
+[sst_expanded] 1
+[sst_vpaned_height] 500
+@28
+tb_washing_machine.clk
+tb_washing_machine.stage_leds[4:0]
+tb_washing_machine.dut.ext_rpn_display[15:0]
+tb_washing_machine.cpu_halted
+tb_washing_machine.dut.u_cpu.current_pc[7:0]
+tb_washing_machine.dut.u_cpu.state[1:0]
