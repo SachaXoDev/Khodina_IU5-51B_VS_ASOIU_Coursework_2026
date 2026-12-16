@@ -24,7 +24,10 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Cm, Pt, RGBColor
 
+from template_fill import fill_title_assignment
+
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TEMPLATE = os.path.join(BASE, "docs", "template_print_pack.docx")
 OUT = os.path.join(BASE, "docs", "Ходина_ИУ5_51Б_РПЗ_ВС_АСОИУ_Вариант16.docx")
 
 FONT = "Times New Roman"
@@ -57,18 +60,18 @@ def p(text="", size=14, bold=False, italic=False, align=WD_ALIGN_PARAGRAPH.JUSTI
 
 
 def bullet(text, size=14):
-    par = doc.add_paragraph(style="List Bullet")
+    par = doc.add_paragraph()
     par.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     par.paragraph_format.first_line_indent = Cm(0)
     par.paragraph_format.left_indent = Cm(0)
     par.paragraph_format.line_spacing = 1.5
     par.paragraph_format.space_after = Pt(0)
-    set_run(par.add_run(text), size)
+    set_run(par.add_run("• " + text), size)
     return par
 
 
 def h1(text, page_break=True):
-    par = doc.add_heading(level=1)
+    par = doc.add_paragraph()
     if page_break:
         par.paragraph_format.page_break_before = True
     par.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -82,7 +85,7 @@ def h1(text, page_break=True):
 
 
 def h2(text):
-    par = doc.add_heading(level=2)
+    par = doc.add_paragraph()
     par.alignment = WD_ALIGN_PARAGRAPH.LEFT
     par.paragraph_format.first_line_indent = Cm(1.25)
     par.paragraph_format.space_before = Pt(10)
@@ -107,9 +110,18 @@ def caption(text):
 
 def table(rows, widths=None, header=True, size=12):
     tbl = doc.add_table(rows=len(rows), cols=len(rows[0]))
-    tbl.style = "Table Grid"
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     tbl.autofit = True
+    tblPr = tbl._tbl.tblPr
+    borders = OxmlElement("w:tblBorders")
+    for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        el = OxmlElement("w:" + edge)
+        el.set(qn("w:val"), "single")
+        el.set(qn("w:sz"), "4")
+        el.set(qn("w:space"), "0")
+        el.set(qn("w:color"), "000000")
+        borders.append(el)
+    tblPr.append(borders)
     if widths:
         for i, w in enumerate(widths):
             tbl.columns[i].width = Cm(w)
@@ -220,34 +232,14 @@ def enable_field_update():
 
 
 # ---------------------------------------------------------------------------
-# document setup
+# document setup: start from the exact university title/assignment template
 # ---------------------------------------------------------------------------
-doc = Document()
-section = doc.sections[0]
-section.page_width = Cm(21.0)
-section.page_height = Cm(29.7)
-section.left_margin = Cm(3.0)
-section.right_margin = Cm(1.5)
-section.top_margin = Cm(2.0)
-section.bottom_margin = Cm(2.0)
-section.different_first_page_header_footer = True
-page_number_footer(section)
-
-normal = doc.styles["Normal"]
-normal.font.name = FONT
-normal.font.size = Pt(14)
-normal.paragraph_format.line_spacing = 1.5
-normal.paragraph_format.space_after = Pt(0)
-
-for style_name in ("Heading 1", "Heading 2"):
-    st = doc.styles[style_name]
-    st.font.name = FONT
-    st.font.size = Pt(14)
-    st.font.bold = True
-    st.font.color.rgb = RGBColor(0, 0, 0)
+doc = Document(TEMPLATE)
+fill_title_assignment(doc, supervisor="Маслеников К. Ю.")
+base_body_len = len(doc.element.body) - 1  # exclude sectPr
 
 # ---------------------------------------------------------------------------
-# title page
+# legacy title/assignment generation (removed right after it runs)
 # ---------------------------------------------------------------------------
 p("МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ",
   size=12, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, indent=0)
@@ -284,7 +276,7 @@ p("", indent=0)
 
 info = table([
     ["Выполнил:", "студент группы ИУ5-51Б\nХодина А. П.\n_______________________"],
-    ["Руководитель:", "преподаватель кафедры ИУ5\nЗемляков В. Н. / Маслеников К. Ю.\n_______________________"],
+    ["Руководитель:", "преподаватель кафедры ИУ5\nМаслеников К. Ю.\n_______________________"],
     ["Оценка:", "_______________________"],
 ], widths=[4.0, 10.0])
 tblPr = info._tbl.tblPr
@@ -337,7 +329,7 @@ for item in [
     p(item, indent=0)
 p("", indent=0)
 p("Срок представления работы: декабрь 2026 г.", indent=0)
-p("Руководитель: преподаватель кафедры ИУ5 Земляков В. Н. / Маслеников К. Ю.", indent=0)
+p("Руководитель: преподаватель кафедры ИУ5 Маслеников К. Ю.", indent=0)
 p("", indent=0)
 p("Задание выдано «___» __________ 2026 г.", indent=0)
 p("Подпись студента: _______________________", indent=0)
@@ -350,10 +342,27 @@ for par in doc.paragraphs[assign_start:]:
         if run.font.size and run.font.size.pt == 14:
             run.font.size = Pt(12)
 
+# Drop the legacy generated title/assignment; keep the exact template pages.
+_body = doc.element.body
+for _el in list(_body)[base_body_len:-1]:
+    _body.remove(_el)
+
+# New section for the report body: page numbers start here, template pages stay clean.
+sec = doc.add_section(WD_SECTION.NEW_PAGE)
+sec.page_width = Cm(21.0)
+sec.page_height = Cm(29.7)
+sec.left_margin = Cm(3.0)
+sec.right_margin = Cm(1.5)
+sec.top_margin = Cm(2.0)
+sec.bottom_margin = Cm(2.0)
+sec.different_first_page_header_footer = False
+sec.footer.is_linked_to_previous = False
+page_number_footer(sec)
+
 # ---------------------------------------------------------------------------
 # contents
 # ---------------------------------------------------------------------------
-h1("СОДЕРЖАНИЕ")
+h1("СОДЕРЖАНИЕ", page_break=False)
 TOC_ENTRIES = [
     ("ВВЕДЕНИЕ", 4),
     ("1 АНАЛИЗ ЗАДАНИЯ И ТРЕБОВАНИЙ", 6),

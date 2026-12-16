@@ -1,16 +1,9 @@
 #!/usr/bin/env python3
-"""Build the printable pack from the MGTU title/assignment template.
-
-Pages:
-  1) title page, 2) assignment, 3) calendar plan.
-The first two pages are edited directly in the DOCX template so that
-fonts, margins, emblem, lines, bold/underline and table geometry match it 1:1.
-"""
+"""Build the printable pack: template title/assignment + calendar plan."""
 
 import os
 import shutil
 import subprocess
-from copy import deepcopy
 
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -19,107 +12,15 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
+from template_fill import fill_title_assignment
+
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(BASE, "docs", "template_print_pack.docx")
 OUT = os.path.join(BASE, "docs", "Печать_титул_задание_календарный_план.docx")
 PDF = OUT.replace(".docx", ".pdf")
 
-XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 
-
-def set_text(node, text):
-    node.text = text
-    if text.startswith(" ") or text.endswith(" ") or "  " in text:
-        node.set(XML_SPACE, "preserve")
-    elif XML_SPACE in node.attrib:
-        del node.attrib[XML_SPACE]
-
-
-def build():
-    doc = Document(TEMPLATE)
-    ts = doc.element.body.findall(".//" + qn("w:t"))
-
-    # ------------------------------------------------------------------
-    # Page 1: title page
-    # ------------------------------------------------------------------
-    set_text(ts[11], "РАСЧЁТНО-ПОЯСНИТЕЛЬНАЯ ЗАПИСКА")
-
-    set_text(ts[13], "Ходина ")
-    set_text(ts[14], "А. П.")
-    set_text(ts[16], "ИУ5-51Б")
-    for i in (17, 18, 19):
-        set_text(ts[i], "")
-
-    set_text(ts[20], "Дисциплина")
-    set_text(ts[21], "Вычислительные средства АСОИУ")
-    set_text(ts[22], "Тема ")
-    set_text(ts[23], "работы")
-    set_text(ts[24], "Разработка 16-разрядной системы на кристалле")
-    set_text(ts[25], "с аппаратным ускорителем Sokoban")
-
-    set_text(ts[27], "ИУ5-51Б")
-    set_text(ts[28], "")
-    set_text(ts[29], "Ходина ")
-    set_text(ts[30], "А. П.")
-    set_text(ts[40], "Руководитель проекта")
-    set_text(ts[41], "Земляков В. Н.")
-
-    # ------------------------------------------------------------------
-    # Page 2: assignment
-    # ------------------------------------------------------------------
-    set_text(ts[64], "на выполнение курсового проекта")
-    set_text(ts[65], "«Вычислительные средства АСОИУ»")
-    set_text(ts[66], "(Дисциплина)")
-
-    set_text(ts[67], "Студент  Ходина А. П. ")
-    set_text(ts[68], "2")
-    set_text(ts[69], "курса группы")
-    set_text(ts[70], "ИУ5-51Б")
-
-    set_text(ts[75], "«02»")
-    set_text(ts[76], "ноября")
-    set_text(ts[77], "2026 г. по")
-    set_text(ts[78], "«17»")
-    set_text(ts[79], "декабря")
-    set_text(ts[80], "2026 г.")
-
-    set_text(ts[85], "Руководитель курсового проекта от кафедры:")
-    set_text(ts[86], "Земляков В. Н.")
-
-    items = [
-        "Проанализировать задание и сформулировать технические требования.",
-        "Спроектировать архитектуру процессора: регистры, форматы команд, карту памяти и MMIO.",
-        "Реализовать процессорное ядро, память и контроллер периферии на языке Verilog.",
-        "Разработать двухпроходный кросс-ассемблер и дизассемблер.",
-        "Реализовать бинарный поиск, контроллер стиральной машины и Sokoban.",
-        "Разработать аппаратный ускоритель PUSH_LOGIC и встроить его в АЛУ.",
-        "Реализовать интерактивный мост «терминал — RTL-симулятор».",
-        "Провести верификацию, оценить ресурсы и оформить РПЗ.",
-    ]
-    for i, item in enumerate(items[:7]):
-        set_text(ts[89 + i], item)
-
-    # Add the 8th item by duplicating the last numbered paragraph.
-    par95 = ts[95].getparent().getparent()
-    newp = deepcopy(par95)
-    newts = newp.findall(".//" + qn("w:t"))
-    set_text(newts[0], items[7])
-    for extra in newts[1:]:
-        set_text(extra, "")
-    par95.addnext(newp)
-
-    set_text(ts[97], "«02»")
-    set_text(ts[98], "ноября")
-    set_text(ts[100], "Руководитель проекта")
-    set_text(ts[102], "Земляков В. Н.")
-
-    # Remove yellow placeholder highlighting inherited from the template.
-    for hl in doc.element.body.findall(".//" + qn("w:highlight")):
-        hl.getparent().remove(hl)
-
-    # ------------------------------------------------------------------
-    # Page 3: calendar plan
-    # ------------------------------------------------------------------
+def build_calendar(doc):
     doc.add_page_break()
 
     def cp(text="", size=12, bold=False, align=WD_ALIGN_PARAGRAPH.CENTER, after=0):
@@ -167,8 +68,7 @@ def build():
         el.set(qn("w:color"), "000000")
         borders.append(el)
     tblPr.append(borders)
-    widths = [1.0, 3.6, 8.8, 3.0]
-    for i, w in enumerate(widths):
+    for i, w in enumerate([1.0, 3.6, 8.8, 3.0]):
         tbl.columns[i].width = Cm(w)
     for r, vals in enumerate(rows):
         for c, val in enumerate(vals):
@@ -188,18 +88,18 @@ def build():
     cp("", 11)
     cp("Студент: _______________________ / Ходина А. П. /", 11, False,
        WD_ALIGN_PARAGRAPH.LEFT)
-    cp("Руководитель: _______________________ / Земляков В. Н. /", 11, False,
+    cp("Руководитель: _______________________ / Маслеников К. Ю. /", 11, False,
        WD_ALIGN_PARAGRAPH.LEFT)
     cp("", 11)
     cp("«___» __________ 2026 г.", 11, False, WD_ALIGN_PARAGRAPH.LEFT)
 
+
+def main():
+    doc = Document(TEMPLATE)
+    fill_title_assignment(doc, supervisor="Маслеников К. Ю.")
+    build_calendar(doc)
     doc.save(OUT)
     print("DOCX saved:", OUT)
-
-
-build()
-
-try:
     subprocess.run(["soffice", "--headless", "--convert-to", "pdf",
                     "--outdir", os.path.dirname(OUT), OUT],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -208,5 +108,7 @@ try:
                  os.path.expanduser("~/асоиу/Печать_титул_задание_календарный_план.pdf")):
         shutil.copy2(PDF, dest)
         print("Copied:", dest)
-except Exception as exc:
-    print("PDF conversion failed:", exc)
+
+
+if __name__ == "__main__":
+    main()
