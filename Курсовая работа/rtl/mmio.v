@@ -93,8 +93,10 @@ module mmio (
         end else if (bus_we) begin
             case (bus_addr)
                 16'hFF00: begin
-                    // UART console output in simulation
-                    $write("%c", bus_wdata[7:0]);
+                    // UART console output in simulation.  The graphical cocotb
+                    // bridge passes +quiet_uart because it draws the map itself.
+                    if (!$test$plusargs("quiet_uart"))
+                        $write("%c", bus_wdata[7:0]);
                 end
                 16'hFF01: begin
                     // Clear / write key buffer

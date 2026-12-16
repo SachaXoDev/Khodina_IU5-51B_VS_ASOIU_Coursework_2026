@@ -8,6 +8,7 @@
 # =============================================================================
 
 PYTHON ?= python3
+PYTHON_GUI ?= python3.14
 IVERILOG ?= iverilog
 VVP ?= vvp
 FLAGS = -Wall -g2012
@@ -67,6 +68,16 @@ sim_interactive: assemble
 play: sim_interactive
 	$(PYTHON) sim/play_rtl.py
 
+# Graphical cocotb + pygame bridge (second variant from the assignment)
+setup_gui:
+	$(PYTHON_GUI) -m venv .venv-gui
+	.venv-gui/bin/python -m pip install --upgrade pip
+	.venv-gui/bin/python -m pip install cocotb pygame-ce
+
+play_gui: assemble
+	@test -x .venv-gui/bin/python || (echo "Run 'make setup_gui' first"; exit 1)
+	PYTHON_GUI=$(PYTHON_GUI) .venv-gui/bin/python sim/run_cocotb_gui.py
+
 # Python instruction-set emulator (fallback / comparison)
 play_emu: assemble
 	$(PYTHON) sim/play_sokoban.py
@@ -78,4 +89,4 @@ clean:
 	rm -f sim/*.vvp sim/*.vcd
 	rm -f /tmp/*.vvp
 
-.PHONY: all assemble sim_all sim_grade3 sim_grade4 sim_grade4_rpn sim_grade5 sim_grade5_lights_out sim_interactive play play_emu play_lights_out clean
+.PHONY: all assemble sim_all sim_grade3 sim_grade4 sim_grade4_rpn sim_grade5 sim_grade5_lights_out sim_interactive play play_emu play_gui setup_gui play_lights_out clean

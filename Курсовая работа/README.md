@@ -18,6 +18,7 @@
 | «4» | Контроллер стиральной машины, задача № 23 | `asm/grade4_washing_machine.asm` | `make sim_grade4` — 3/3 |
 | «5» | Sokoban, задача № 18, `PUSH_LOGIC` | `asm/grade5_sokoban.asm`, `rtl/push_logic.v` | `make sim_grade5` — 3/3 |
 | «5» | Интерактивная игра на RTL-модели | `sim/tb_interactive.v`, `sim/play_rtl.py` | `make play` |
+| «5» | Графический мост cocotb + pygame | `sim/test_sokoban_gui.py` | `make play_gui` |
 
 Дополнительно: `make play_emu` — резервная игра на Python-эмуляторе;
 `docs/` — РПЗ, презентация, схемы, временные диаграммы.
@@ -95,6 +96,27 @@ make play
 
 Управление: `W/A/S/D` или стрелки, русская раскладка `ЦФЫВ`; выход — `Q` или
 `Ctrl+C`.
+
+### 3.1 Графический вариант (cocotb + pygame)
+
+Второй вариант моста из задания: окно pygame, клавиатура и карта, которую
+читает Python из RAM RTL-модели. Процессор по-прежнему исполняет `vvp`.
+
+Первый запуск (создаёт `.venv-gui` и ставит `cocotb` + `pygame-ce`):
+
+```bash
+make setup_gui
+```
+
+Затем:
+
+```bash
+make play_gui
+```
+
+Откроется окно 10×10; управление `W/A/S/D` или стрелками, выход — `Q` или
+закрытие окна. Скрипт `sim/test_sokoban_gui.py` не эмулирует процессор: он
+только подаёт `ext_key_data`/`ext_key_strobe` и читает `u_memory.ram`.
 
 ### 4. Резервный Python-эмулятор
 

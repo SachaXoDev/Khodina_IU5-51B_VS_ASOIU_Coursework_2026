@@ -4,3 +4,8 @@ __pycache__/
 *.pyc
 
 *.log
+
+.venv*/
+sim/cocotb_build/
+sim/firmware
+sim/results.xml
