@@ -21,13 +21,25 @@ START:
 
 RESET_GAME:
     // Initialize Game Variables in RAM
-    // RAM[0x00] = player position (offset in map: 12 = Row 1, Col 2)
-    // RAM[0x01] = move count (0)
-    // RAM[0x02] = win status (0)
-    LDI R1, 12
-    STORE R1, [R0 + 0]      // RAM[0] = 12 (Player Pos)
+    // RAM[0x00] = player position (11..18), RAM[0x01] = moves, RAM[0x02] = status
+    // Pick a random start layout from hardware RNG (MMIO[0xFF03]):
+    // player = 11 + (rng & 7) -> row 1, columns 1..8
+    // box    = 54 + ((rng >> 3) & 3) -> row 5, columns 4..7
+    LOAD R5, [R11 + 3]
+    LDI R4, 7
+    AND R4, R5, R4
+    LDI R12, 11
+    ADD R12, R12, R4        // R12 = random player position
+
+    LDI R4, 3
+    SHR R5, R5, 3
+    AND R4, R5, R4
+    LDI R13, 54
+    ADD R13, R13, R4        // R13 = random box position
+
+    STORE R12, [R0 + 0]     // RAM[0] = player position
     STORE R0, [R0 + 1]      // RAM[1] = 0 (Moves)
-    STORE R0, [R0 + 2]      // RAM[2] = 0 (Win)
+    STORE R0, [R0 + 2]      // RAM[2] = 0 (status: playing)
 
     LDI R3, 22
     ADD R3, R11, R3
@@ -306,7 +318,6 @@ CLEAR_SPACES:
     STORE R1, [R6 + 8]     // Tile 8 (#)
     STORE R1, [R6 + 9]     // Tile 9 (#)
     STORE R1, [R6 + 10]    // Tile 10 (#)
-    STORE R3, [R6 + 12]    // Tile 12 (@) - Player Start
 
     // Chunk 1: RAM[32..47]
     LDI R6, 32
@@ -329,7 +340,6 @@ CLEAR_SPACES:
     LDI R6, 64
     STORE R1, [R6 + 1]     // Tile 49 (#)
     STORE R1, [R6 + 2]     // Tile 50 (#)
-    STORE R4, [R6 + 6]     // Tile 54 ($) - Box Start
     STORE R1, [R6 + 11]    // Tile 59 (#)
     STORE R1, [R6 + 12]    // Tile 60 (#)
     STORE R1, [R6 + 15]    // Tile 63 (#) - Pillar 2
@@ -360,6 +370,13 @@ CLEAR_SPACES:
     STORE R1, [R6 + 1]     // Tile 97 (#)
     STORE R1, [R6 + 2]     // Tile 98 (#)
     STORE R1, [R6 + 3]     // Tile 99 (#)
+
+    // Place player and box selected by RNG (R12 / R13)
+    LDI R6, 16
+    ADD R7, R6, R12
+    STORE R3, [R7 + 0]     // player '@'
+    ADD R7, R6, R13
+    STORE R4, [R7 + 0]     // box '$'
 
     RET
 

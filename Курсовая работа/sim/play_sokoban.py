@@ -32,7 +32,7 @@ C_CLEAR   = "\033[2J\033[H"
 
 class SokobanEmulator:
     """Cycle-accurate 16-bit CPU & MMIO emulator for Sokoban."""
-    def __init__(self, hex_path):
+    def __init__(self, hex_path, rng=0xACE1):
         self.rom = [0] * 256
         self.ram = [0] * 256
         self.rf = [0] * 16
@@ -40,6 +40,7 @@ class SokobanEmulator:
         self.halted = False
         self.key_buffer = 0
         self.key_available = False
+        self.rng = rng & 0xFFFF
         self.flag_z = False
         self.flag_n = False
         self.load_rom(hex_path)
@@ -139,6 +140,8 @@ class SokobanEmulator:
                     self.key_available = False
                 elif addr == 0xFF02:
                     val = 1 if self.key_available else 0
+                elif addr == 0xFF03:
+                    val = self.rng
                 elif addr == 0xFF16:
                     val = self.ram[1]
                 elif addr == 0xFF17:
@@ -214,6 +217,9 @@ class SokobanEmulator:
     def inject_key(self, key_code):
         self.key_buffer = key_code
         self.key_available = True
+        new_bit = ((self.rng >> 15) ^ (self.rng >> 13) ^
+                   (self.rng >> 12) ^ (self.rng >> 10)) & 1
+        self.rng = ((self.rng << 1) & 0xFFFF) | new_bit
 
 def render_map(emu):
     print(C_CLEAR, end="")
@@ -338,7 +344,10 @@ def main():
             if cmd == 'q':
                 break
             elif cmd == 'r':
-                emu = SokobanEmulator(hex_path)
+                new_bit = ((emu.rng >> 15) ^ (emu.rng >> 13) ^
+                           (emu.rng >> 12) ^ (emu.rng >> 10)) & 1
+                next_rng = ((emu.rng << 1) & 0xFFFF) | new_bit
+                emu = SokobanEmulator(hex_path, rng=next_rng)
                 emu.run_until_input()
                 continue
             elif cmd in ['w', 's', 'a', 'd'] and emu.ram[2] == 0:

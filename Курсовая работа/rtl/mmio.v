@@ -44,6 +44,7 @@ module mmio (
     // Keyboard buffer
     reg [15:0] key_buffer;
     reg        key_available;
+    reg [15:0] rng;                // Free-running LFSR, advanced on each key strobe
 
     // External Outputs wiring
     assign ext_led_matrix  = {led_row4, led_row3, led_row2, led_row1, led_row0};
@@ -67,9 +68,11 @@ module mmio (
         if (rst) begin
             key_buffer    <= 16'h0000;
             key_available <= 1'b0;
+            rng           <= 16'hACE1;
         end else if (ext_key_strobe) begin
             key_buffer    <= ext_key_data;
             key_available <= 1'b1;
+            rng           <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
         end else if (bus_re && (bus_addr == 16'hFF01)) begin
             // Reading key data acknowledges and clears available flag
             key_available <= 1'b0;
@@ -127,6 +130,7 @@ module mmio (
             16'hFF00: bus_rdata = 16'h0000;
             16'hFF01: bus_rdata = key_buffer;
             16'hFF02: bus_rdata = {15'b0, key_available};
+            16'hFF03: bus_rdata = rng;
             16'hFF10: bus_rdata = {11'b0, led_row0};
             16'hFF11: bus_rdata = {11'b0, led_row1};
             16'hFF12: bus_rdata = {11'b0, led_row2};
