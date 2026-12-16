@@ -1,5 +1,5 @@
 <mxfile host="Electron">
-  <diagram id="kocta16" name="Архитектура KOCTA-16">
+  <diagram id="soc16" name="Архитектура процессора">
     <mxGraphModel dx="1840" dy="1504" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="1300" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -55,7 +55,7 @@
         <mxCell id="periph" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=17;fillColor=#ffffff;strokeColor=#333333;fontColor=#000000;" value="ПЕРИФЕРИЯ MMIO&lt;br&gt;FF01 / FF02 — клавиша / готовность · FF00 — символ в терминал&lt;br&gt;FF16 / FF17 — ходы / победа · FFFE — таймер циклов" vertex="1">
           <mxGeometry height="110" width="890" x="640" y="850" as="geometry" />
         </mxCell>
-        <mxCell id="bridge" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=17;fillColor=#ffffff;strokeColor=#333333;fontColor=#000000;dashed=1;" value="Мост терминал ↔ RTL&lt;br&gt;ПЛАНИРУЕТСЯ" vertex="1">
+        <mxCell id="bridge" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=17;fillColor=#ffffff;strokeColor=#333333;fontColor=#000000;dashed=1;" value="Мост терминал ↔ RTL&lt;br&gt;РЕАЛИЗОВАН" vertex="1">
           <mxGeometry height="80" width="390" x="640" y="1040" as="geometry" />
         </mxCell>
         <mxCell id="terminal" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=17;fillColor=#ffffff;strokeColor=#333333;fontColor=#000000;" value="Клавиатура и терминал ПК&lt;br&gt;WASD · ASCII-поле" vertex="1">

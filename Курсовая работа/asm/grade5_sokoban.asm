@@ -1,5 +1,5 @@
 // ============================================================================
-// KOCTA-16 Assembly: Grade 5 Task 18 (Sokoban Game with PUSH_LOGIC)
+// 16-bit CPU Assembly: Grade 5 Task 18 (Sokoban Game with PUSH_LOGIC)
 // Description: Classic Sokoban puzzle with PUSH_LOGIC hardware acceleration
 // Grid: 10 columns x 10 rows (100 tiles in RAM 0x10 - 0x73) with interior walls
 // MMIO:

@@ -1,7 +1,7 @@
 // ============================================================================
 // File: cpu_core.v
 // Module: cpu_core
-// Description: Multi-cycle FSM Processor Core for KOCTA-16 Architecture
+// Description: Multi-cycle FSM Processor Core for 16-bit RISC Architecture
 // ============================================================================
 `timescale 1ns / 1ps
 

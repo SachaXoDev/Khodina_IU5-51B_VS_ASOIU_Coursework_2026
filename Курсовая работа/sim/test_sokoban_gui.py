@@ -1,4 +1,4 @@
-"""cocotb + pygame graphical bridge for the KOCTA-16 Sokoban game.
+"""cocotb + pygame graphical bridge for the Sokoban game.
 
 The Verilog model is the CPU; Python only:
   * drives clk/rst and keyboard MMIO signals,
@@ -82,7 +82,7 @@ def draw_player(screen, x, y):
 
 def draw_board(screen, font, ram, moves, won):
     screen.fill(WHITE)
-    title = font.render("KOCTA-16 · Sokoban · RTL + cocotb", True, TEXT)
+    title = font.render("16-bit SoC · Sokoban · RTL + cocotb", True, TEXT)
     screen.blit(title, (LEFT, 25))
     sub = font.render(f"Moves: {moves}    Status: {'WIN' if won else 'playing'}",
                       True, GOAL if won else TEXT)
@@ -166,7 +166,7 @@ async def test_sokoban_gui(dut):
 
     pygame.init()
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
-    pygame.display.set_caption("KOCTA-16 Sokoban — RTL + cocotb")
+    pygame.display.set_caption("16-bit SoC Sokoban — RTL + cocotb")
     font = pygame.font.SysFont("Arial", 20)
     clock_ui = pygame.time.Clock()
 

@@ -1,7 +1,7 @@
 // ============================================================================
 // File: soc_top.v
 // Module: soc_top
-// Description: Top-Level System-on-Chip (SoC) integrating KOCTA-16 CPU,
+// Description: Top-Level System-on-Chip (SoC) integrating 16-bit CPU,
 //              Harvard Memory (ROM + RAM), and MMIO Peripherals.
 // ============================================================================
 `timescale 1ns / 1ps

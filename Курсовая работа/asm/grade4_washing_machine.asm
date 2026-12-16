@@ -1,5 +1,5 @@
 // ============================================================================
-// KOCTA-16 Assembly: Grade 4 Task 23 (Washing Machine Controller)
+// 16-bit CPU Assembly: Grade 4 Task 23 (Washing Machine Controller)
 // Description: FSM Timer Controller for Washing Machine with MMIO LED Steps:
 //   Step 1: Water Fill    (LED 0x0001)
 //   Step 2: Drum Rotation (LED 0x0002)

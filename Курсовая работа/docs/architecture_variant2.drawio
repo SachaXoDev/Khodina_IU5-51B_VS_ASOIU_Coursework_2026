@@ -1,5 +1,5 @@
 <mxfile host="Electron">
-  <diagram name="KOCTA-16 · RTL" id="kocta16-v2">
+  <diagram name="RTL-схема SoC" id="soc16-v2">
     <mxGraphModel dx="3467" dy="2507" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2640" pageHeight="1340" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -535,7 +535,7 @@
         <mxCell id="buslabel" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=14;align=center;" value="MMIO: addr / wdata / RE / WE / rdata" vertex="1">
           <mxGeometry height="25" width="470" x="1670" y="917" as="geometry" />
         </mxCell>
-        <mxCell id="bridge" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;dashed=1;" value="Мост терминал ↔ RTL&lt;br&gt;ПЛАНИРУЕТСЯ" vertex="1">
+        <mxCell id="bridge" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;dashed=1;" value="Мост терминал ↔ RTL&lt;br&gt;РЕАЛИЗОВАН" vertex="1">
           <mxGeometry height="90" width="390" x="1040" y="1200" as="geometry" />
         </mxCell>
         <mxCell id="host" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;" value="Клавиатура и терминал ПК&lt;br&gt;WASD · ASCII-поле Sokoban" vertex="1">
@@ -564,7 +564,7 @@
         <mxCell id="legend" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=15;align=left;" value="Одинаковые имена коротких выводов обозначают одну сеть. Основной тракт соединён линиями; общие clk/rst опущены." vertex="1">
           <mxGeometry height="28" width="1730" x="4" y="1638" as="geometry" />
         </mxCell>
-        <mxCell id="legend2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=14;align=left;" value="Выбор адресов и данных — функции текущего RTL. Без ROM микрокоманд, видеопамяти и регистра адреса. Пунктир — только планируемый мост." vertex="1">
+        <mxCell id="legend2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=14;align=left;" value="Выбор адресов и данных — функции текущего RTL. Без ROM микрокоманд, видеопамяти и регистра адреса. Пунктир — интерактивный мост к терминалу." vertex="1">
           <mxGeometry height="55" width="970" x="4" y="1691" as="geometry" />
         </mxCell>
         <mxCell id="legend3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=17;strokeColor=none;fillColor=none;fontSize=14;align=left;" value="В АЛУ дополнительно есть CROSS_XOR; периферия LED, курсора и RPN-дисплея опущена. Показан тракт Sokoban." vertex="1">

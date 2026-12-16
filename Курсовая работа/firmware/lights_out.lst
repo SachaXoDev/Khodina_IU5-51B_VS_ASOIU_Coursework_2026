@@ -1,5 +1,5 @@
 ; ==========================================================
-; KOCTA-16 Assembly Listing
+; 16-bit CPU Assembly Listing
 ; Symbol Table:
 ;   START            = 0x00 (0)
 ;   RESET_GAME       = 0x06 (6)

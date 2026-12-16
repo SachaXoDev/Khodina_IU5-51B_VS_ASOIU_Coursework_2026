@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 ===============================================================================
-KOCTA-16 Interactive Console Bridge: Lights Out 5x5
+16-bit SoC Interactive Console Bridge: Lights Out 5x5
 Coursework VS ASOIU 2026, Variant 16 (Grade 5 Demonstration)
 ===============================================================================
 Allows playing the Lights Out game in real time with keyboard controls (WASD + Space)
@@ -26,8 +26,8 @@ C_RED     = "\033[91m"
 C_BG_BLUE = "\033[44m"
 C_CLEAR   = "\033[H\033[J"
 
-class KOCTA16Emulator:
-    """Cycle-accurate software model of KOCTA-16 executing firmware/lights_out.hex"""
+class Soc16Emulator:
+    """Cycle-accurate software model of the 16-bit SoC executing firmware/lights_out.hex"""
     def __init__(self, hex_file):
         self.rom = [0] * 256
         self.ram = [0] * 256
@@ -219,7 +219,7 @@ def render_board(emu):
     buf = []
     buf.append(C_CLEAR)
     buf.append(f"{C_BOLD}{C_CYAN}======================================================{C_RESET}")
-    buf.append(f"{C_BOLD}  KOCTA-16 SoC: LIGHTS OUT (ПОГАСИ СВЕТ 5x5)          {C_RESET}")
+    buf.append(f"{C_BOLD}  16-bit SoC: LIGHTS OUT (ПОГАСИ СВЕТ 5x5)            {C_RESET}")
     buf.append(f"{C_DIM}  Курсовой проект: Вариант 16 (Hardware Acceleration)  {C_RESET}")
     buf.append(f"{C_BOLD}{C_CYAN}======================================================{C_RESET}\n")
 
@@ -296,7 +296,7 @@ def main():
         print(f"Error: Firmware file {hex_file} not found. Assemble first!")
         sys.exit(1)
 
-    emu = KOCTA16Emulator(hex_file)
+    emu = Soc16Emulator(hex_file)
     emu.run_until_wait()
 
     render_board(emu)

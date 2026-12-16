@@ -1,7 +1,7 @@
 // ============================================================================
 // File: tb_interactive.v
 // Module: tb_interactive
-// Description: Interactive Testbench Bridge for the KOCTA-16 SoC.
+// Description: Interactive Testbench Bridge for the 16-bit SoC.
 //
 //   Runs the REAL Verilog model and links it to the terminal:
 //   * when the firmware polls MMIO[0xFF02] (keyboard status) and no key is

@@ -1,5 +1,5 @@
 // ============================================================================
-// KOCTA-16 Assembly: Grade 3 Task 16 (Binary Search)
+// 16-bit CPU Assembly: Grade 3 Task 16 (Binary Search)
 // Description: Search for TARGET in a sorted 16-element array in RAM.
 // Memory map:
 //   RAM[0x00] : Target search value (input)

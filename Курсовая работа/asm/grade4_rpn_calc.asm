@@ -1,5 +1,5 @@
 // ============================================================================
-// KOCTA-16 Assembly: Grade 4 Task 16 (RPN Calculator)
+// 16-bit CPU Assembly: Grade 4 Task 16 (RPN Calculator)
 // Description: Reverse Polish Notation Calculator with Stack in RAM and MMIO.
 // MMIO Ports:
 //   0xFF00 : UART Output (ASCII char)

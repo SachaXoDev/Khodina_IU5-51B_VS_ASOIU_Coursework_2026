@@ -1,5 +1,5 @@
 // ============================================================================
-// KOCTA-16 Assembly: Grade 5 Task 16 (Lights Out 5x5 Game)
+// 16-bit CPU Assembly: Grade 5 Task 16 (Lights Out 5x5 Game)
 // Description: Interactive Lights Out Puzzle with CROSS_XOR Hardware Acceleration.
 // MMIO Registers:
 //   0xFF00 : UART Output

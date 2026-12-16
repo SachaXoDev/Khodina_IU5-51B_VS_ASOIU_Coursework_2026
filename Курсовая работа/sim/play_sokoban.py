@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 ===============================================================================
-KOCTA-16 Interactive Console Bridge: Sokoban (Task 18)
+16-bit SoC Interactive Console Bridge: Sokoban (Task 18)
 Coursework VS ASOIU 2026, Variant 16 (Grade 5 Demonstration)
 Student: Khodina A. P. (IU5-51B)
 
@@ -31,7 +31,7 @@ C_MAGENTA = "\033[35m"
 C_CLEAR   = "\033[2J\033[H"
 
 class SokobanEmulator:
-    """Cycle-accurate KOCTA-16 CPU & MMIO emulator for Sokoban."""
+    """Cycle-accurate 16-bit CPU & MMIO emulator for Sokoban."""
     def __init__(self, hex_path):
         self.rom = [0] * 256
         self.ram = [0] * 256
@@ -218,7 +218,7 @@ class SokobanEmulator:
 def render_map(emu):
     print(C_CLEAR, end="")
     print(f"{C_BOLD}{C_CYAN}======================================================{C_RESET}")
-    print(f"{C_BOLD}{C_YELLOW}  KOCTA-16 SoC: SOKOBAN (СОКОБАН - TASK 18)           {C_RESET}")
+    print(f"{C_BOLD}{C_YELLOW}  16-bit SoC: SOKOBAN (СОКОБАН - TASK 18)             {C_RESET}")
     print(f"{C_BOLD}{C_CYAN}  Аппаратный ускоритель: PUSH_LOGIC (1 такт на ход)  {C_RESET}")
     print(f"{C_BOLD}{C_CYAN}======================================================{C_RESET}")
     

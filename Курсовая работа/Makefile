@@ -1,5 +1,5 @@
 # =============================================================================
-# Makefile for KOCTA-16 Coursework Project (VS ASOIU 2026, Variant 16)
+# Makefile for 16-bit SoC Coursework Project (VS ASOIU 2026, Variant 16)
 # Student: Khodina A. P. (IU5-51B)
 # Tasks based on Hash Generator:
 #   Grade 3: Task 16 (Binary Search in RAM)

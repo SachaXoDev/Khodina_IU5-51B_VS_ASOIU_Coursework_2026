@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the KOCTA-16 defence presentation (PPTX + PDF)."""
+"""Build the 16-bit SoC defence presentation (PPTX + PDF)."""
 
 import os
 import shutil
@@ -60,7 +60,7 @@ def new_slide(title, subtitle=None):
     # footer
     fb = slide.shapes.add_textbox(Inches(0.55), Inches(7.12), Inches(10.5), Inches(0.25))
     fp = fb.text_frame.paragraphs[0]
-    fp.text = "KOCTA-16 · ВС АСОИУ · Вариант 16"
+    fp.text = "ВС АСОИУ · Вариант 16"
     fp.font.name = "Arial"
     fp.font.size = Pt(9)
     fp.font.color.rgb = GRAY
@@ -203,7 +203,7 @@ textbox(slide, 0.8, 0.9, 11.7, 0.5,
         18, False, GRAY)
 textbox(slide, 0.8, 1.45, 11.7, 2.1,
         "Разработка 16-разрядной системы\n"
-        "на кристалле KOCTA-16\n"
+        "на кристалле\n"
         "с аппаратным ускорителем Sokoban",
         28, True, NAVY)
 textbox(slide, 0.8, 3.6, 11.7, 0.5, "Вариант № 16", 20, True, BLUE)
@@ -232,7 +232,7 @@ textbox(s, 0.7, 5.3, 11.9, 0.9,
 # ---------------------------------------------------------------------------
 # 3. Architecture
 # ---------------------------------------------------------------------------
-s = new_slide("Архитектура SoC KOCTA-16")
+s = new_slide("Архитектура SoC")
 
 outer = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.55), Inches(1.35),
                            Inches(8.2), Inches(4.15))
@@ -262,7 +262,7 @@ textbox(s, 0.6, 6.6, 12.1, 0.5,
 # ---------------------------------------------------------------------------
 # 4. ISA
 # ---------------------------------------------------------------------------
-s = new_slide("Система команд KOCTA-16")
+s = new_slide("Система команд процессора")
 bullets(s, [
     "16 регистров × 16 бит, R0 всегда равен 0",
     "Форматы: R, I, M, B, S, SYS",
@@ -514,7 +514,7 @@ code(s, 0.6, 5.65, 12.0, 1.2,
 # ---------------------------------------------------------------------------
 s = new_slide("Выводы")
 bullets(s, [
-    "Спроектирована 16-разрядная SoC KOCTA-16 на Verilog",
+    "Спроектирована 16-разрядная SoC на Verilog",
     "Собственная ISA, память, MMIO и ассемблер",
     "Реализованы все три задачи варианта № 16",
     "PUSH_LOGIC ускоряет проверку хода Sokoban",

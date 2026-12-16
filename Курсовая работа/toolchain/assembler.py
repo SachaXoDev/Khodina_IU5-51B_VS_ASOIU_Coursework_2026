@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-KOCTA-16 Two-Pass Assembler
-Translates KOCTA-16 assembly (.asm) into machine code (.hex / .bin / .lst)
+16-bit CPU Two-Pass Assembler
+Translates 16-bit CPU assembly (.asm) into machine code (.hex / .bin / .lst)
 Coursework: VS ASOIU 2026, Variant 16
 """
 
@@ -303,7 +303,7 @@ class Assembler:
     def write_lst(self, output_path):
         with open(output_path, "w") as f:
             f.write("; ==========================================================\n")
-            f.write("; KOCTA-16 Assembly Listing\n")
+            f.write("; 16-bit CPU Assembly Listing\n")
             f.write("; Symbol Table:\n")
             for sym, saddr in sorted(self.symbol_table.items(), key=lambda x: x[1]):
                 f.write(f";   {sym:<16} = 0x{saddr:02X} ({saddr})\n")

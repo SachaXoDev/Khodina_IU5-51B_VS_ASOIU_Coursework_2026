@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-verification of the KOCTA-16 assembler.
+"""Cross-verification of the 16-bit CPU assembler.
 
 1. Assembles small source snippets whose expected 16-bit words are written
    explicitly from the ISA encoding rules (independent reference).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the defence memo PDF for the KOCTA-16 coursework."""
+"""Generate the defence memo PDF for the 16-bit SoC coursework."""
 
 import os
 
@@ -44,7 +44,7 @@ story += [
     p("ВС АСОИУ · Ходина А. П. · ИУ5-51Б · вариант 16", small),
     Spacer(1, 6),
     p("Тема", h2),
-    p("Разработка 16-разрядной системы на кристалле KOCTA-16 на языке Verilog "
+    p("Разработка 16-разрядной системы на кристалле на языке Verilog "
       "с аппаратным ускорителем игровой логики Sokoban."),
     p("Короткий ответ на 40–60 секунд", h2),
     p("«Я разработала процессорное ядро с собственной системой команд, памятью и "

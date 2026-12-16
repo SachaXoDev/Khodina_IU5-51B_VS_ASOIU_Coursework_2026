@@ -1,5 +1,5 @@
 ; ==========================================================
-; KOCTA-16 Assembly Listing
+; 16-bit CPU Assembly Listing
 ; Symbol Table:
 ;   SEARCH_LOOP      = 0x05 (5)
 ;   SEARCH_LEFT      = 0x0E (14)

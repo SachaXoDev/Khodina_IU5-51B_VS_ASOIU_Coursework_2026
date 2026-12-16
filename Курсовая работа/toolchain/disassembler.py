@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-KOCTA-16 Disassembler
+16-bit CPU Disassembler
 Decodes 16-bit hex machine code into assembly mnemonics.
 """
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 ===============================================================================
-KOCTA-16 Interactive RTL Bridge: Sokoban (Task 18)
+16-bit SoC Interactive RTL Bridge: Sokoban (Task 18)
 Coursework VS ASOIU 2026, Variant 16 (Grade 5 demonstration)
 Student: Khodina A. P. (IU5-51B)
 
@@ -75,7 +75,7 @@ def build():
 
 def banner():
     print(f"{BOLD}{CYAN}{'=' * 54}{RESET}")
-    print(f"{BOLD}{YELLOW}  KOCTA-16 SoC · SOKOBAN · РЕАЛЬНАЯ RTL-МОДЕЛЬ{RESET}")
+    print(f"{BOLD}{YELLOW}  16-bit SoC · SOKOBAN · РЕАЛЬНАЯ RTL-МОДЕЛЬ{RESET}")
     print(f"{BOLD}{CYAN}  Icarus Verilog + PUSH_LOGIC (1 такт на ход){RESET}")
     print(f"{BOLD}{CYAN}{'=' * 54}{RESET}")
 
@@ -83,7 +83,7 @@ def banner():
 def render(rows, moves, won):
     out = [CLEAR]
     out.append(f"{BOLD}{CYAN}{'=' * 54}{RESET}")
-    out.append(f"{BOLD}{YELLOW}  KOCTA-16 SoC · SOKOBAN · RTL-СИМУЛЯЦИЯ{RESET}")
+    out.append(f"{BOLD}{YELLOW}  16-bit SoC · SOKOBAN · RTL-СИМУЛЯЦИЯ{RESET}")
     out.append(f"{BOLD}{CYAN}{'=' * 54}{RESET}")
     status = (f"{BOLD}{GREEN}ПОБЕДА! ЯЩИК НА ЦЕЛИ!{RESET}" if (won or any("*" in r for r in rows))
               else f"{YELLOW}в игре{RESET}")

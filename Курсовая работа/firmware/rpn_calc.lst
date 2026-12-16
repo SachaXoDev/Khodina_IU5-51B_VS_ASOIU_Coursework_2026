@@ -1,5 +1,5 @@
 ; ==========================================================
-; KOCTA-16 Assembly Listing
+; 16-bit CPU Assembly Listing
 ; Symbol Table:
 ;   INIT             = 0x00 (0)
 ;   WAIT_KEY         = 0x07 (7)

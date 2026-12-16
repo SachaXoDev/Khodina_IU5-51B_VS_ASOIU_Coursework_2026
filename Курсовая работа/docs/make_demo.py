@@ -112,7 +112,7 @@ style.font.name = FONT
 style.font.size = Pt(12)
 
 p("Демонстрация работы курсового проекта", 16, True, WD_ALIGN_PARAGRAPH.CENTER, 0)
-p("Вариант № 16 · KOCTA-16 · три задачи", 12, False, WD_ALIGN_PARAGRAPH.CENTER, 0)
+p("Вариант № 16 · три задачи", 12, False, WD_ALIGN_PARAGRAPH.CENTER, 0)
 p("Для каждой задачи показано: исходное состояние (до), этапы преобразования и результат (после).",
   11, False, WD_ALIGN_PARAGRAPH.CENTER, 0, after=8)
 
