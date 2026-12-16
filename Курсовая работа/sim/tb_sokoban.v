@@ -50,6 +50,15 @@ module tb_sokoban;
 
     integer passed;
     integer total;
+    integer out_of_field;
+
+    // Safety monitor: the player position must always stay inside 0..99.
+    always @(posedge clk) begin
+        if (!rst && !cpu_halted && dut.u_memory.ram[0] > 16'd99) begin
+            out_of_field = 1;
+            $display("  !!! PLAYER OUT OF FIELD: pos=%0d", dut.u_memory.ram[0]);
+        end
+    end
 
     task wait_for_input_poll;
         begin
@@ -87,6 +96,7 @@ module tb_sokoban;
             rst = 1'b1;
             ext_key_data = 16'h0000;
             ext_key_strobe = 1'b0;
+            out_of_field = 0;
             repeat (5) @(posedge clk);
             rst = 1'b0;
             @(negedge clk);
@@ -98,9 +108,9 @@ module tb_sokoban;
         begin
             #100;
             total = total + 1;
-            $display("CASE %0d: moves = %0d (expected %0d), won = %0d (expected %0d)",
-                     case_no, ext_moves_count, expected_moves, ext_game_won, expected_won);
-            if (ext_moves_count === expected_moves && ext_game_won === expected_won) begin
+            $display("CASE %0d: moves = %0d (expected %0d), won = %0d (expected %0d), out_of_field = %0d",
+                     case_no, ext_moves_count, expected_moves, ext_game_won, expected_won, out_of_field);
+            if (ext_moves_count === expected_moves && ext_game_won === expected_won && !out_of_field) begin
                 passed = passed + 1;
                 $display("  >>> CASE %0d PASSED", case_no);
             end else begin
@@ -126,6 +136,7 @@ module tb_sokoban;
         ext_key_strobe = 1'b0;
         passed = 0;
         total = 0;
+        out_of_field = 0;
 
         $display("================================================================");
         $display("=== GRADE 5 SOKOBAN (TASK 18): 3 TEST SCENARIOS               ===");

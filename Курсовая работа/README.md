@@ -115,7 +115,9 @@ make play_gui
 ```
 
 Откроется окно 10×10; управление `W/A/S/D` или стрелками, выход — `Q` или
-закрытие окна. Скрипт `sim/test_sokoban_gui.py` не эмулирует процессор: он
+закрытие окна.
+
+![Графический мост cocotb + pygame](docs/sokoban_gui.png) Скрипт `sim/test_sokoban_gui.py` не эмулирует процессор: он
 только подаёт `ext_key_data`/`ext_key_strobe` и читает `u_memory.ram`.
 
 ### 4. Резервный Python-эмулятор

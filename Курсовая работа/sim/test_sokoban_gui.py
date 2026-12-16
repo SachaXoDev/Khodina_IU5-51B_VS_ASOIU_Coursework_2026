@@ -31,6 +31,55 @@ TEXT = (27, 54, 93)
 WHITE = (255, 255, 255)
 
 
+def draw_wall(screen, x, y):
+    pygame.draw.rect(screen, WALL, (x, y, CELL, CELL))
+    for row in range(4):
+        yy = y + row * 13
+        pygame.draw.line(screen, (58, 80, 125), (x, yy), (x + CELL, yy), 1)
+        offset = 0 if row % 2 == 0 else 16
+        for xx in range(offset, CELL, 25):
+            pygame.draw.line(screen, (58, 80, 125), (x + xx, yy), (x + xx, yy + 13), 1)
+
+
+def draw_goal(screen, x, y):
+    cx, cy = x + CELL // 2, y + CELL // 2
+    pygame.draw.circle(screen, GOAL, (cx, cy), 14, 2)
+    pygame.draw.circle(screen, GOAL, (cx, cy), 5, 2)
+    pygame.draw.line(screen, GOAL, (cx - 18, cy), (cx - 11, cy), 2)
+    pygame.draw.line(screen, GOAL, (cx + 11, cy), (cx + 18, cy), 2)
+    pygame.draw.line(screen, GOAL, (cx, cy - 18), (cx, cy - 11), 2)
+    pygame.draw.line(screen, GOAL, (cx, cy + 11), (cx, cy + 18), 2)
+
+
+def draw_box(screen, x, y, done):
+    left, top = x + 8, y + 8
+    size = CELL - 16
+    pygame.draw.rect(screen, BOX_DONE if done else BOX,
+                     (left, top, size, size), border_radius=4)
+    pygame.draw.rect(screen, (92, 55, 30), (left, top, size, size), 2)
+    pygame.draw.line(screen, (92, 55, 30), (left + 3, top + 3),
+                     (left + size - 3, top + size - 3), 2)
+    pygame.draw.line(screen, (92, 55, 30), (left + size - 3, top + 3),
+                     (left + 3, top + size - 3), 2)
+
+
+def draw_player(screen, x, y):
+    cx, cy = x + CELL // 2, y + CELL // 2
+    skin = (246, 206, 160)
+    shirt = (43, 98, 181)
+    dark = (27, 54, 93)
+    # head
+    pygame.draw.circle(screen, skin, (cx, cy - 12), 7)
+    # body
+    pygame.draw.rect(screen, shirt, (cx - 7, cy - 4, 14, 17), border_radius=3)
+    # arms
+    pygame.draw.line(screen, shirt, (cx - 7, cy), (cx - 13, cy + 9), 4)
+    pygame.draw.line(screen, shirt, (cx + 7, cy), (cx + 13, cy + 9), 4)
+    # legs
+    pygame.draw.line(screen, dark, (cx - 4, cy + 12), (cx - 7, cy + 20), 4)
+    pygame.draw.line(screen, dark, (cx + 4, cy + 12), (cx + 7, cy + 20), 4)
+
+
 def draw_board(screen, font, ram, moves, won):
     screen.fill(WHITE)
     title = font.render("KOCTA-16 · Sokoban · RTL + cocotb", True, TEXT)
@@ -47,19 +96,23 @@ def draw_board(screen, font, ram, moves, won):
             val = ram[r * 10 + c]
             ch = chr(val & 0xFF) if val else " "
             if ch == "#":
-                pygame.draw.rect(screen, WALL, (x, y, CELL, CELL))
+                draw_wall(screen, x, y)
             elif ch == ".":
-                pygame.draw.circle(screen, GOAL, (x + CELL // 2, y + CELL // 2), 10)
+                draw_goal(screen, x, y)
             elif ch == "$":
-                pygame.draw.rect(screen, BOX, (x + 8, y + 8, CELL - 16, CELL - 16),
-                                 border_radius=5)
+                draw_box(screen, x, y, False)
             elif ch == "*":
-                pygame.draw.rect(screen, BOX_DONE, (x + 8, y + 8, CELL - 16, CELL - 16),
-                                 border_radius=5)
+                draw_goal(screen, x, y)
+                draw_box(screen, x, y, True)
+                # show the target under the finished box
+                pygame.draw.circle(screen, WHITE,
+                                   (x + CELL // 2, y + CELL // 2), 7, 2)
+                pygame.draw.circle(screen, WHITE,
+                                   (x + CELL // 2, y + CELL // 2), 2)
             elif ch in ("@", "+"):
                 if ch == "+":
-                    pygame.draw.circle(screen, GOAL, (x + CELL // 2, y + CELL // 2), 10)
-                pygame.draw.circle(screen, PLAYER, (x + CELL // 2, y + CELL // 2), 14)
+                    draw_goal(screen, x, y)
+                draw_player(screen, x, y)
             pygame.draw.rect(screen, (190, 198, 210), (x, y, CELL, CELL), 1)
 
     hint = font.render("WASD / arrows — move, Q — quit", True, TEXT)
@@ -71,7 +124,7 @@ def read_ram(dut):
     values = []
     for i in range(100):
         try:
-            values.append(int(dut.dut.u_memory.ram[i].value))
+            values.append(int(dut.dut.u_memory.ram[16 + i].value))
         except Exception:
             values.append(32)
     return values
@@ -118,6 +171,7 @@ async def test_sokoban_gui(dut):
     clock_ui = pygame.time.Clock()
 
     auto_quit = int(os.environ.get("SOKOBAN_AUTO_QUIT", "0"))
+    snapshot = os.environ.get("SOKOBAN_SNAPSHOT", "")
     auto_keys = list(os.environ.get("SOKOBAN_AUTO_KEYS", ""))
     frame = 0
     pending = None
@@ -152,6 +206,8 @@ async def test_sokoban_gui(dut):
                     pending = None
 
             draw_board(screen, font, read_ram(dut), read_moves(dut), read_won(dut))
+            if snapshot and auto_quit and frame >= auto_quit - 1:
+                pygame.image.save(screen, snapshot)
 
             try:
                 if int(dut.cpu_halted.value):

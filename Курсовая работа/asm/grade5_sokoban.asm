@@ -120,6 +120,18 @@ PROCESS_MOVE:
     ADD R2, R1, R12         // R2 = target position (c1)
     ADD R3, R2, R12         // R3 = beyond position (c2)
 
+    // Safety: never index outside the 10x10 map (0..99), even if the map
+    // is edited and an outer wall is missing.
+    CMP R2, R0              // if (R2 < 0)
+    BLT WAIT_KEY
+    CMP R3, R0              // if (R3 < 0)
+    BLT WAIT_KEY
+    LDI R10, 99
+    CMP R10, R2             // if (99 < R2)
+    BLT WAIT_KEY
+    CMP R10, R3             // if (99 < R3)
+    BLT WAIT_KEY
+
     // Load tiles from RAM: RAM base for map is 0x10 (16)
     LDI R13, 16             // Map RAM base = 0x10
     ADD R4, R13, R2         // Address of c1
