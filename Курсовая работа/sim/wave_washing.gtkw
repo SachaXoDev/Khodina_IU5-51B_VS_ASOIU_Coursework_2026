@@ -1,6 +1,6 @@
 [dumpfile] "sim/waveform_washing_machine.vcd"
-[timestart] 0
-*-21.832130 100000
+[timestart] 200000
+*-18.083570 855000
 [size] 1400 800
 [pos] -1 -1
 [sst_width] 320

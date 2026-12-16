@@ -1,6 +1,6 @@
 [dumpfile] "sim/waveform_sokoban.vcd"
-[timestart] 0
-*-26.482650 100000
+[timestart] 25400000
+*-19.209100 27425000
 [size] 1400 800
 [pos] -1 -1
 [sst_width] 320
